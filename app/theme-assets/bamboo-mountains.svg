@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 548 1440 352" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="bm-mist-veil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6faf4" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#f6faf4" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ebf1e8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bm-mtn-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8da89a" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#b4c8bc" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#dfe8dc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bm-mtn-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b8a7b" stop-opacity="0.20"/>
+      <stop offset="72%" stop-color="#9fb6aa" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#dfe8dc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 648 C184 596 362 634 560 598 C742 566 914 624 1110 584 C1248 556 1362 590 1440 572 L1440 900 L0 900 Z" fill="url(#bm-mtn-far)"/>
+  <path d="M0 718 C210 676 412 728 636 692 C832 660 1024 714 1236 678 C1330 662 1396 680 1440 672 L1440 900 L0 900 Z" fill="url(#bm-mtn-mid)"/>
+  <g>
+    <rect x="-40" y="542" width="1520" height="148" fill="url(#bm-mist-veil)"/>
+    <rect x="-40" y="728" width="1520" height="122" fill="url(#bm-mist-veil)" opacity="0.65"/>
+  </g>
+</svg>

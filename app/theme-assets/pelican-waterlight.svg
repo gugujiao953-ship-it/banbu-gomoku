@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 124" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#ffdcab" stop-opacity=".75"/>
+      <stop offset=".6" stop-color="#eead87" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#e8a17f" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <path d="M80 3h53m-75 8h75m10 2h17m-68 9h62m-89 8h49m18 0h33m-95 8h60m-82 9h95m8 0h24m-130 9h45m12 2h61m-96 9h106m-127 9h28m17 0h49m15 0h29m-138 13h84m-51 10h101m-148 10h36m41 0h50m-166 8h23m83 0h57"
+    fill="none" stroke="url(#fade)" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M86 16h40m-23 20h35m-52 13h24m8 12h26m-79 17h30m13 4h34m-58 9h35" fill="none" stroke="#ffe5b4" stroke-width=".8" opacity=".29"/>
+</svg>

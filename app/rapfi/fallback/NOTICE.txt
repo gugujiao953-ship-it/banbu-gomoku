@@ -1,11 +1,18 @@
-This directory contains the single-threaded fallback WebAssembly build of Rapfi
-with the small legacy networks (rapfi.data, ~95KB). It serves only very old or
-low-memory WebViews; the sibling ../full directory contains the full-strength
-engine build, which is preferred whenever the device can carry it. The
-full-strength NNUE data package is not bundled with the app: it is downloaded
-in-app (engine-packs/rapfi-full-v3.data, about 40.3MB) and stored on the device.
+Rapfi 0.44.01
+https://github.com/dhbloo/rapfi/tree/1387d11312190ec66665d361ff07a7c70221b78a
 
-Upstream source: https://github.com/dhbloo/rapfi
-Browser integration reference: https://github.com/dhbloo/gomoku-calculator
-The upstream project is distributed under GPL-3.0. The corresponding source and
-license must remain available when this build is redistributed.
+The single-threaded scalar WebAssembly binary supports Chromium 64. It uses
+the same source release as the SIMD builds and omits the SIMD-only mix10
+evaluator. It embeds the 0.44.01 model260809.bin classical model and configs.
+The small data package keeps its original layout for cached legacy loaders.
+The separate rapfi-full.js loader mounts the official v3 data pack with the
+same scalar binary when the browser lacks SIMD.
+
+The build uses Emscripten 4.0.8 with MIN_CHROME_VERSION=64, WASM_BIGINT=0,
+-mno-bulk-memory and -mno-sign-ext. The installer uses Binaryen's wasm-opt
+from Emscripten (on PATH or provided in WASM_OPT) to emit a Wasm MVP module.
+It also lowers both loaders to Chromium 64 syntax. See the full directory for
+upstream source and patch details.
+
+Rapfi is distributed under GPL-3.0.
+https://github.com/dhbloo/rapfi/blob/1387d11312190ec66665d361ff07a7c70221b78a/Copying.txt

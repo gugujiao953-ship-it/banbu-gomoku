@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" fill="none">
+  <defs>
+    <pattern id="rc-fibers" width="260" height="260" patternUnits="userSpaceOnUse">
+      <g stroke="#9c8d76" fill="none" stroke-linecap="round">
+        <path d="M18 32 Q31 25 42 35" stroke-width="0.65" stroke-opacity="0.18"/>
+        <path d="M88 18 C97 26 105 24 114 31" stroke-width="0.55" stroke-opacity="0.15"/>
+        <path d="M174 44 Q188 37 202 45" stroke-width="0.68" stroke-opacity="0.16"/>
+        <path d="M228 16 Q239 28 232 42" stroke-width="0.58" stroke-opacity="0.14"/>
+        <path d="M46 102 C57 95 67 104 78 97" stroke-width="0.62" stroke-opacity="0.17"/>
+        <path d="M138 86 Q152 98 165 92" stroke-width="0.52" stroke-opacity="0.14"/>
+        <path d="M214 116 Q204 129 218 138" stroke-width="0.64" stroke-opacity="0.15"/>
+        <path d="M26 172 C38 165 48 176 59 169" stroke-width="0.66" stroke-opacity="0.15"/>
+        <path d="M104 156 Q119 149 128 162" stroke-width="0.54" stroke-opacity="0.17"/>
+        <path d="M184 188 C196 180 206 186 217 178" stroke-width="0.60" stroke-opacity="0.15"/>
+        <path d="M68 228 Q82 219 95 231" stroke-width="0.64" stroke-opacity="0.16"/>
+        <path d="M154 238 Q169 230 180 241" stroke-width="0.55" stroke-opacity="0.14"/>
+        <path d="M236 218 Q245 231 240 245" stroke-width="0.58" stroke-opacity="0.15"/>
+      </g>
+      <g stroke="#fffdf7" fill="none" stroke-linecap="round">
+        <path d="M56 58 Q69 51 82 60" stroke-width="0.72" stroke-opacity="0.42"/>
+        <path d="M158 130 Q171 124 182 134" stroke-width="0.68" stroke-opacity="0.34"/>
+        <path d="M36 212 Q49 205 61 215" stroke-width="0.72" stroke-opacity="0.38"/>
+        <path d="M206 72 Q218 67 228 76" stroke-width="0.62" stroke-opacity="0.32"/>
+      </g>
+      <g fill="#7d6b4f">
+        <circle cx="68" cy="39" r="0.85" fill-opacity="0.20"/>
+        <circle cx="204" cy="79" r="0.7" fill-opacity="0.16"/>
+        <circle cx="34" cy="138" r="0.9" fill-opacity="0.18"/>
+        <circle cx="132" cy="198" r="0.75" fill-opacity="0.17"/>
+        <circle cx="232" cy="178" r="0.8" fill-opacity="0.15"/>
+        <circle cx="94" cy="244" r="0.7" fill-opacity="0.17"/>
+      </g>
+      <g fill="#c8a55a">
+        <polygon points="118,62 120.4,63.2 118.9,65.2 117.1,63.9" fill-opacity="0.30"/>
+        <polygon points="241,148 242.9,149.4 241.3,151.1 239.8,149.5" fill-opacity="0.24"/>
+        <polygon points="48,196 50.3,197.2 48.8,199.1 46.9,197.6" fill-opacity="0.28"/>
+        <polygon points="176,226 177.9,227.1 176.4,228.8 174.9,227.4" fill-opacity="0.22"/>
+      </g>
+    </pattern>
+    <pattern id="rc-laid-paper" width="40" height="12" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1.5" x2="40" y2="1.5" stroke="#8b795c" stroke-opacity="0.055" stroke-width="0.6"/>
+      <line x1="0" y1="4.5" x2="40" y2="4.5" stroke="#8b795c" stroke-opacity="0.045" stroke-width="0.55"/>
+      <line x1="0" y1="7.5" x2="40" y2="7.5" stroke="#8b795c" stroke-opacity="0.058" stroke-width="0.6"/>
+      <line x1="0" y1="10.5" x2="40" y2="10.5" stroke="#8b795c" stroke-opacity="0.048" stroke-width="0.55"/>
+      <line x1="20" y1="0" x2="20" y2="12" stroke="#7d6b4e" stroke-opacity="0.045" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="260" height="260" fill="url(#rc-fibers)" opacity=".85"/>
+  <rect width="260" height="260" fill="url(#rc-laid-paper)" opacity=".52"/>
+</svg>

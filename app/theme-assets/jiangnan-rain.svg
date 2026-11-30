@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 240">
+  <defs>
+    <linearGradient id="rain" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a0d0d9" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#bddfe3" stop-opacity=".61"/>
+      <stop offset="1" stop-color="#e1f2f3" stop-opacity=".85"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#rain)">
+    <g opacity=".35">
+      <rect x="13" y="84" width=".8" height="20" rx=".4"/>
+      <rect x="40" y="16" width=".8" height="24" rx=".4"/>
+      <rect x="59" y="148" width=".8" height="16" rx=".4"/>
+      <rect x="83" y="61" width=".8" height="18" rx=".4"/>
+      <rect x="111" y="206" width=".8" height="21" rx=".4"/>
+      <rect x="132" y="93" width=".8" height="24" rx=".4"/>
+      <rect x="150" y="22" width=".8" height="26" rx=".4"/>
+      <rect x="184" y="165" width=".8" height="23" rx=".4"/>
+      <rect x="216" y="53" width=".8" height="19" rx=".4"/>
+      <rect x="232" y="114" width=".8" height="18" rx=".4"/>
+      <rect x="260" y="178" width=".8" height="23" rx=".4"/>
+      <rect x="286" y="106" width=".8" height="21" rx=".4"/>
+      <rect x="305" y="66" width=".8" height="18" rx=".4"/>
+    </g>
+    <g opacity=".61">
+      <rect x="31" y="187" width="1" height="40" rx=".5"/>
+      <rect x="72" y="95" width="1" height="32" rx=".5"/>
+      <rect x="117" y="42" width="1.15" height="41" rx=".575"/>
+      <rect x="155" y="127" width="1" height="37" rx=".5"/>
+      <rect x="194" y="7" width="1" height="34" rx=".5"/>
+      <rect x="220" y="193" width="1.15" height="41" rx=".575"/>
+      <rect x="270" y="37" width="1" height="32" rx=".5"/>
+      <rect x="298" y="150" width="1.15" height="43" rx=".575"/>
+    </g>
+  </g>
+</svg>

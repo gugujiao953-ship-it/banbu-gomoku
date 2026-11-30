@@ -1,0 +1,41 @@
+diff --git a/Rapfi/CMakeLists.txt b/Rapfi/CMakeLists.txt
+--- a/Rapfi/CMakeLists.txt
++++ b/Rapfi/CMakeLists.txt
+@@ -323,6 +323,9 @@ set(HEADERS
+     config.h
+ )
+ 
++# The bundled wall model uses classical evaluation. Mix10 requires SIMD.
++list(REMOVE_ITEM CORE_SOURCES eval/mix10nnue.cpp)
++
+ add_executable(rapfi
+     ${CORE_SOURCES}
+     $<$<NOT:$<BOOL:${NO_COMMAND_MODULES}>>:${MODULE_SOURCES}>
+@@ -371,7 +374,7 @@ if(EMSCRIPTEN)
+         "--closure=0 "
+         "-s MODULARIZE=1 "
+         "-s EXPORT_NAME=Rapfi "
+-        "-s EXPORT_ES6=1 "
++        "-s EXPORT_ES6=0 "
+         "-s EXPORTED_FUNCTIONS=\"['_main','_gomocupLoopOnce','_emscripten_force_exit']\" "
+         "-s EXPORTED_RUNTIME_METHODS=\"['cwrap']\" "
+         "-s EXIT_RUNTIME=1 "
+diff --git a/Rapfi/eval/evalconfig.cpp b/Rapfi/eval/evalconfig.cpp
+--- a/Rapfi/eval/evalconfig.cpp
++++ b/Rapfi/eval/evalconfig.cpp
+@@ -130,6 +130,7 @@ EvaluatorMakerFunc makeEvaluatorMaker(EvaluatorWeightsConfig cfg, PathResolver re
+             },
+             true);
+     }
++#if !defined(__EMSCRIPTEN__) || defined(USE_WASM_SIMD)
+     else if (cfg.type == "mix10") {
+         return wrapEvaluatorMaker(
+             std::move(cfg),
+@@ -147,6 +148,7 @@ EvaluatorMakerFunc makeEvaluatorMaker(EvaluatorWeightsConfig cfg, PathResolver re
+             },
+             true);
+     }
++#endif
+ #ifdef USE_ORT_EVALUATOR
+     else if (cfg.type == "ort") {
+         std::string deviceName = cfg.ortDevice;

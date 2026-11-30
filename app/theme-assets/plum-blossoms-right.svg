@@ -1,0 +1,279 @@
+<svg viewBox="853 20 587 328" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="pm-bark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5e4542"/>
+      <stop offset="52%" stop-color="#473233"/>
+      <stop offset="100%" stop-color="#352224"/>
+    </linearGradient>
+    <linearGradient id="pm-iron-shoot" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#483334"/>
+      <stop offset="65%" stop-color="#5a4141"/>
+      <stop offset="100%" stop-color="#6b4e4e"/>
+    </linearGradient>
+    <linearGradient id="pm-snow-belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffafb"/>
+      <stop offset="56%" stop-color="#ebd5dd"/>
+      <stop offset="100%" stop-color="#d5b3c0"/>
+    </linearGradient>
+    <linearGradient id="pm-icicle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#eef2f8" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#dfd0dc" stop-opacity="0.34"/>
+    </linearGradient>
+    <g id="plum-full">
+      <circle cx="0" cy="0" r="4.6" fill="#5c1f30" fill-opacity="0.85"/>
+      <circle cx="0" cy="-7.8" r="6.4" fill="url(#pm-petal-crimson)" stroke="#7a1932" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="7.4" cy="-2.4" r="6.4" fill="url(#pm-petal-crimson)" stroke="#7a1932" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="4.6" cy="6.3" r="6.4" fill="url(#pm-petal-crimson)" stroke="#7a1932" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="-4.6" cy="6.3" r="6.4" fill="url(#pm-petal-crimson)" stroke="#7a1932" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="-7.4" cy="-2.4" r="6.4" fill="url(#pm-petal-crimson)" stroke="#7a1932" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="3.1" fill="#6e142a"/>
+      <line x1="0" y1="0" x2="5.4" y2="0" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="5.4" cy="0" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="5.2" y2="4.4" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="5.2" cy="4.4" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="0.9" y2="5.3" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="0.9" cy="5.3" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="-3.4" y2="5.9" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="-3.4" cy="5.9" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="-5.1" y2="1.8" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="-5.1" cy="1.8" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="-6.4" y2="-2.3" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="-6.4" cy="-2.3" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="-2.7" y2="-4.7" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="-2.7" cy="-4.7" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="1.2" y2="-6.7" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="1.2" cy="-6.7" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="4.1" y2="-3.5" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="4.1" cy="-3.5" r="0.96" fill="#fff7dd"/>
+    </g>
+    <radialGradient id="pm-petal-crimson" cx="42%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#df6682"/>
+      <stop offset="56%" stop-color="#c44b66"/>
+      <stop offset="100%" stop-color="#962944"/>
+    </radialGradient>
+    <g id="plum-side">
+      <path d="M-5 4.2 Q0 9 5 4.2 L3 0 L-3 0 Z" fill="#52222e"/>
+      <ellipse cx="-6.4" cy="-2" rx="5.6" ry="4.4" transform="rotate(-24 -6.4 -2)" fill="url(#pm-petal-crimson)"/>
+      <ellipse cx="6.4" cy="-2" rx="5.6" ry="4.4" transform="rotate(24 6.4 -2)" fill="url(#pm-petal-crimson)"/>
+      <ellipse cx="0" cy="-6.5" rx="6.0" ry="5.0" fill="#c44b66"/>
+      <ellipse cx="0" cy="0.5" rx="4.6" ry="3.4" fill="#e69aae" fill-opacity="0.92"/>
+      <path d="M0 0 L-3.6 -6.2 M0 0 L0 -7.6 M0 0 L3.6 -6.2" stroke="#f8e2a6" stroke-width="0.88" stroke-linecap="round"/>
+      <circle cx="-3.6" cy="-6.4" r="1.0" fill="#fff8e2"/>
+      <circle cx="0" cy="-7.8" r="1.0" fill="#fff8e2"/>
+      <circle cx="3.6" cy="-6.4" r="1.0" fill="#fff8e2"/>
+    </g>
+    <g id="plum-frost">
+      <circle cx="0" cy="0" r="4.6" fill="#5c1f30" fill-opacity="0.85"/>
+      <circle cx="0" cy="-6.8" r="5.6" fill="url(#pm-petal-pink)" stroke="#c86882" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="6.5" cy="-2.1" r="5.6" fill="url(#pm-petal-pink)" stroke="#c86882" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="4" cy="5.5" r="5.6" fill="url(#pm-petal-pink)" stroke="#c86882" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="-4" cy="5.5" r="5.6" fill="url(#pm-petal-pink)" stroke="#c86882" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="-6.5" cy="-2.1" r="5.6" fill="url(#pm-petal-pink)" stroke="#c86882" stroke-opacity="0.28" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="3.1" fill="#a83450"/>
+      <line x1="0" y1="0" x2="5.4" y2="0" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="5.4" cy="0" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="5.2" y2="4.4" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="5.2" cy="4.4" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="0.9" y2="5.3" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="0.9" cy="5.3" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="-3.4" y2="5.9" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="-3.4" cy="5.9" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="-5.1" y2="1.8" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="-5.1" cy="1.8" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="-6.4" y2="-2.3" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="-6.4" cy="-2.3" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="-2.7" y2="-4.7" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="-2.7" cy="-4.7" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="1.2" y2="-6.7" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="1.2" cy="-6.7" r="0.96" fill="#fff7dd"/>
+      <line x1="0" y1="0" x2="4.1" y2="-3.5" stroke="#f8e2a6" stroke-width="0.80" stroke-linecap="round"/>
+      <circle cx="4.1" cy="-3.5" r="0.96" fill="#fff7dd"/>
+    </g>
+    <radialGradient id="pm-petal-pink" cx="42%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#fff0f4"/>
+      <stop offset="56%" stop-color="#e497aa"/>
+      <stop offset="100%" stop-color="#c45672"/>
+    </radialGradient>
+    <g id="plum-bud">
+      <path d="M-4.2 2 Q0 7 4.2 2 L2.4 -2 L-2.4 -2 Z" fill="#52222e"/>
+      <path d="M0 -10.5 C4.6 -7, 5.2 -1, 0 2.2 C-5.2 -1, -4.6 -7, 0 -10.5 Z" fill="#962944"/>
+      <ellipse cx="-1.2" cy="-5.6" rx="1.2" ry="2.6" fill="#fad0dc" fill-opacity="0.58"/>
+    </g>
+  </defs>
+  <g>
+    <g>
+      <path d="M1461 337.1 L1310.9 317.6 L1166.7 283.6 L1048.4 245 L1047.6 247 L1165.3 288.4 L1309.1 326.4 L1459 350.9 Z" fill="#b5909d"/>
+    </g>
+    <g>
+      <path d="M1292.4 316.2 L1187 173.3 L1185 174.7 L1287.6 319.8 Z" fill="#b5909d"/>
+    </g>
+  </g>
+  <g>
+    <g>
+      <path d="M1466.4 227.1 L1383.7 219.9 Q1368 218.5 1352.1 220.9 L1284.6 231.1 Q1268.7 233.5 1250.8 230.2 L1174.7 215.9 Q1156.8 212.5 1140.1 214 L1069.2 220.1 Q1052.5 221.5 1033 218.5 L950 205.5 Q930.5 202.5 924.4 201.2 L892.3 194.9 L891.7 197.1 L923.5 205.9 Q929.5 207.5 949 211.9 L1032 230.2 Q1051.5 234.5 1068.1 234 L1138.6 231.9 Q1155.2 231.5 1173.1 235.8 L1249.4 254.2 Q1267.3 258.5 1283.4 257 L1351.9 250.9 Q1368 249.5 1383 252 L1461.6 264.9 Z" fill="url(#pm-bark)"/>
+      <path d="M1464 246 L1368 234 L1268 246 L1156 222 L1052 228 L930 205" stroke="#27171a" stroke-opacity="0.52" stroke-width="2.5" stroke-dasharray="22 7 12 6" stroke-linecap="round"/>
+      <path d="M1465 254.4 L1368 240.8 L1268 251.5 L1156 226.2 L1052 230.9 L930 206.1" stroke="#70524e" stroke-opacity="0.32" stroke-width="1.0" stroke-dasharray="14 9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(1368 234) rotate(-10)">
+      <ellipse cx="0" cy="0" rx="11" ry="5.5" fill="#352223" fill-opacity="0.78"/>
+      <ellipse cx="-0.6" cy="-0.4" rx="6.8" ry="3.1" stroke="#735552" stroke-opacity="0.45" stroke-width="0.9"/>
+    </g>
+    <g transform="translate(1268 246) rotate(8)">
+      <ellipse cx="0" cy="0" rx="10" ry="5" fill="#352223" fill-opacity="0.78"/>
+      <ellipse cx="-0.6" cy="-0.4" rx="6.2" ry="2.8" stroke="#735552" stroke-opacity="0.45" stroke-width="0.9"/>
+    </g>
+    <g transform="translate(1156 222) rotate(-12)">
+      <ellipse cx="0" cy="0" rx="8.2" ry="4.2" fill="#352223" fill-opacity="0.78"/>
+      <ellipse cx="-0.6" cy="-0.4" rx="5.1" ry="2.4" stroke="#735552" stroke-opacity="0.45" stroke-width="0.9"/>
+    </g>
+    <g transform="translate(1052 228) rotate(6)">
+      <ellipse cx="0" cy="0" rx="6.4" ry="3.4" fill="#352223" fill-opacity="0.78"/>
+      <ellipse cx="-0.6" cy="-0.4" rx="4" ry="1.9" stroke="#735552" stroke-opacity="0.45" stroke-width="0.9"/>
+    </g>
+  </g>
+  <g>
+    <g>
+      <path d="M1323.8 232.7 L1228.7 166.3 L1139.6 105.8 L1052.6 47.2 L1051.4 48.8 L1136.4 110.2 L1223.3 173.7 L1316.2 243.3 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+    <g>
+      <path d="M1168.2 218.5 L1108.8 149.6 L1049.5 86.5 L994.6 41.3 L993.4 42.7 L1046.5 89.5 L1103.2 154.4 L1159.8 225.5 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+    <g>
+      <path d="M1222.4 162.9 L1114.3 150 L1016.2 135.1 L1015.8 136.9 L1113.7 154 L1221.6 169.1 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+    <g>
+      <path d="M1249.8 240.7 L1179.9 299.6 L1081.9 322.7 L988.4 306.3 L946.3 293.1 L945.7 294.9 L987.6 309.7 L1082.1 329.3 L1184.1 308.4 L1258.2 251.3 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+    <g>
+      <path d="M1146.4 311.6 L1087.5 254.4 L1032.7 203.3 L1031.3 204.7 L1084.5 257.6 L1141.6 316.4 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+    <g>
+      <path d="M1381.2 231.9 L1335.8 166.7 L1302.7 123.5 L1301.3 124.5 L1332.2 169.3 L1374.8 236.1 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+    <g>
+      <path d="M1046 223.9 L978.7 165.3 L977.3 166.7 L1042 228.1 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+    <g>
+      <path d="M1203.4 292.7 L1292 309.7 L1346.2 292.8 L1345.8 291.2 L1292 306.3 L1204.6 287.3 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+    <g>
+      <path d="M1057.7 320.4 L1012.6 275.4 L1011.4 276.6 L1054.3 323.6 Z" fill="url(#pm-iron-shoot)"/>
+    </g>
+  </g>
+  <g fill="#7d6b6d" fill-opacity="0.72">
+    <circle cx="1404" cy="238" r="2.5"/>
+    <circle cx="1410" cy="234.5" r="1.4"/>
+    <circle cx="1306" cy="244" r="1.9"/>
+    <circle cx="1312" cy="240.5" r="1.4"/>
+    <circle cx="1192" cy="228" r="2.5"/>
+    <circle cx="1198" cy="224.5" r="1.4"/>
+    <circle cx="1088" cy="226" r="1.9"/>
+    <circle cx="1094" cy="222.5" r="1.4"/>
+    <circle cx="1124" cy="320" r="2.5"/>
+    <circle cx="1130" cy="316.5" r="1.4"/>
+  </g>
+  <g>
+    <g>
+      <path d="M1356 224.3 Q1381 222.1 1406 231.3 Q1434 229.1 1462 231.6 L1462 237.4 Q1434 238.6 1406 237.1 Q1381 235 1356 230.1 Z" fill="rgba(52, 33, 35, 0.32)"/>
+      <path d="M1356 219.1 Q1381 204.4 1406 206.6 Q1434 204.4 1462 226.4 L1462 234 Q1434 235.2 1406 233.7 Q1381 231.6 1356 226.7 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M1356 219.1 Q1381 204.4 1406 206.6 Q1434 204.4 1462 226.4 L1462 231.3 Q1434 229.8 1406 225.5 Q1381 226.2 1356 224 Z" fill="#ffffff"/>
+      <path d="M1404.5 233.7 L1407.5 233.7 L1406 253.7 Z" fill="url(#pm-icicle)"/>
+    </g>
+    <g>
+      <path d="M1156 215.7 Q1182 213.5 1208 227.9 Q1235 225.7 1262 235.6 L1262 241.4 Q1235 239 1208 233.7 Q1182 229 1156 221.5 Z" fill="rgba(52, 33, 35, 0.32)"/>
+      <path d="M1156 211.4 Q1182 205.6 1208 207.8 Q1235 205.6 1262 231.3 L1262 238 Q1235 235.6 1208 230.3 Q1182 225.6 1156 218.1 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M1156 211.4 Q1182 205.6 1208 207.8 Q1235 205.6 1262 231.3 L1262 235.5 Q1235 230.9 1208 223.5 Q1182 220.9 1156 215.5 Z" fill="#ffffff"/>
+      <path d="M1206.5 230.3 L1209.5 230.3 L1208 250.3 Z" fill="url(#pm-icicle)"/>
+    </g>
+    <g>
+      <path d="M938 203.8 Q965 201.6 992 214.6 Q1023 212.4 1054 221.4 L1054 227.2 Q1023 225.2 992 220.4 Q965 216.4 938 209.6 Z" fill="rgba(52, 33, 35, 0.32)"/>
+      <path d="M938 200.7 Q965 198.2 992 200.4 Q1023 198.2 1054 218.3 L1054 223.8 Q1023 221.8 992 217 Q965 213 938 206.2 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M938 200.7 Q965 198.2 992 200.4 Q1023 198.2 1054 218.3 L1054 221.3 Q1023 218 992 211.9 Q965 209.2 938 203.7 Z" fill="#ffffff"/>
+      <path d="M990.5 217 L993.5 217 L992 237 Z" fill="url(#pm-icicle)"/>
+    </g>
+    <g>
+      <path d="M1024 312.3 Q1051 310.1 1078 323.2 Q1102 314.4 1126 316.6 Q1152 298.2 1178 300.4 L1178 306.2 Q1152 315.7 1126 322.4 Q1102 327.1 1078 329 Q1051 324.9 1024 318.1 Z" fill="rgba(52, 33, 35, 0.32)"/>
+      <path d="M1024 309.2 Q1051 307 1078 310 Q1102 301.3 1126 303.5 Q1152 295.1 1178 297.3 L1178 302.8 Q1152 312.3 1126 319 Q1102 323.7 1078 325.6 Q1051 321.5 1024 314.7 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M1024 309.2 Q1051 307 1078 310 Q1102 301.3 1126 303.5 Q1152 295.1 1178 297.3 L1178 300.3 Q1152 308.7 1126 314.3 Q1102 319 1078 320.8 Q1051 317.9 1024 312.2 Z" fill="#ffffff"/>
+      <path d="M1076.5 325.6 L1079.5 325.6 L1078 345.6 Z" fill="url(#pm-icicle)"/>
+      <path d="M1124.5 319 L1127.5 319 L1126 332 Z" fill="url(#pm-icicle)"/>
+    </g>
+    <g transform="translate(1326 226) rotate(-14)">
+      <path d="M-33.8 5.8&#10;              C-15.8 15.6, 15.8 15.6, 33.8 5.8&#10;              C18.7 0.7, -18.7 0.7, -33.8 5.8 Z" fill="rgba(52, 33, 35, 0.36)"/>
+      <path d="M-36 2.7&#10;              C-34.6 -12.6, -12.2 -18.4, 0 -14.6&#10;              C13 -18.7, 35.3 -11.9, 36 2.7&#10;              C28.8 11.9, -28.8 11.9, -36 2.7 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M-31.7 0.3&#10;              C-30.2 -13.3, -10.8 -18, 0 -14.3&#10;              C11.5 -18.4, 31 -12.6, 31.7 0.3&#10;              C16.6 4.8, -16.6 4.8, -31.7 0.3 Z" fill="#ffffff"/>
+      <g transform="rotate(14)">
+        <path d="M-9.6 7.1 L-5.6 7.1 L-7.6 25.9 Z" fill="url(#pm-icicle)"/>
+        <path d="M6 7.1 L9.1 7.1 L7.6 33.9 Z" fill="url(#pm-icicle)"/>
+      </g>
+    </g>
+    <g transform="translate(1374 222) rotate(-18)">
+      <path d="M-26.3 4.4&#10;              C-12.3 12, 12.3 12, 26.3 4.4&#10;              C14.6 0.5, -14.6 0.5, -26.3 4.4 Z" fill="rgba(52, 33, 35, 0.36)"/>
+      <path d="M-28 2.1&#10;              C-26.9 -9.6, -9.5 -14, 0 -11.2&#10;              C10.1 -14.3, 27.4 -9.1, 28 2.1&#10;              C22.4 9.1, -22.4 9.1, -28 2.1 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M-24.6 0.3&#10;              C-23.5 -10.1, -8.4 -13.8, 0 -10.9&#10;              C9 -14, 24.1 -9.6, 24.6 0.3&#10;              C12.9 3.6, -12.9 3.6, -24.6 0.3 Z" fill="#ffffff"/>
+      <g transform="rotate(18)">
+        <path d="M-7.9 5.5 L-3.9 5.5 L-5.9 22.9 Z" fill="url(#pm-icicle)"/>
+        <path d="M4.3 5.5 L7.4 5.5 L5.9 30.9 Z" fill="url(#pm-icicle)"/>
+      </g>
+    </g>
+    <g transform="translate(1168 212) rotate(-12)">
+      <path d="M-32 5.4&#10;              C-15 14.7, 15 14.7, 32 5.4&#10;              C17.7 0.6, -17.7 0.6, -32 5.4 Z" fill="rgba(52, 33, 35, 0.36)"/>
+      <path d="M-34 2.6&#10;              C-32.6 -11.8, -11.6 -17.3, 0 -13.8&#10;              C12.2 -17.6, 33.3 -11.2, 34 2.6&#10;              C27.2 11.2, -27.2 11.2, -34 2.6 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M-29.9 0.3&#10;              C-28.6 -12.5, -10.2 -17, 0 -13.4&#10;              C10.9 -17.3, 29.2 -11.8, 29.9 0.3&#10;              C15.6 4.5, -15.6 4.5, -29.9 0.3 Z" fill="#ffffff"/>
+      <g transform="rotate(12)">
+        <path d="M-16.3 6.7 L-12.3 6.7 L-14.3 25.2 Z" fill="url(#pm-icicle)"/>
+        <path d="M-1.5 6.7 L1.6 6.7 L0 33.2 Z" fill="url(#pm-icicle)"/>
+        <path d="M12.7 6.7 L15.8 6.7 L14.3 25.2 Z" fill="url(#pm-icicle)"/>
+      </g>
+    </g>
+    <g transform="translate(1254 236) rotate(16)">
+      <path d="M-30.1 5.1&#10;              C-14.1 13.8, 14.1 13.8, 30.1 5.1&#10;              C16.6 0.6, -16.6 0.6, -30.1 5.1 Z" fill="rgba(52, 33, 35, 0.36)"/>
+      <path d="M-32 2.4&#10;              C-30.7 -11.1, -10.9 -16.2, 0 -12.9&#10;              C11.5 -16.5, 31.4 -10.5, 32 2.4&#10;              C25.6 10.5, -25.6 10.5, -32 2.4 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M-28.2 0.3&#10;              C-26.9 -11.7, -9.6 -15.9, 0 -12.6&#10;              C10.2 -16.2, 27.5 -11.1, 28.2 0.3&#10;              C14.7 4.2, -14.7 4.2, -28.2 0.3 Z" fill="#ffffff"/>
+      <g transform="rotate(-16)">
+        <path d="M-8.7 6.3 L-4.7 6.3 L-6.7 24.4 Z" fill="url(#pm-icicle)"/>
+        <path d="M5.2 6.3 L8.3 6.3 L6.7 32.4 Z" fill="url(#pm-icicle)"/>
+      </g>
+    </g>
+    <g transform="translate(1146 304) rotate(-16)">
+      <path d="M-22.6 4.1&#10;              C-10.6 11, 10.6 11, 22.6 4.1&#10;              C12.5 0.5, -12.5 0.5, -22.6 4.1 Z" fill="rgba(52, 33, 35, 0.36)"/>
+      <path d="M-24 1.9&#10;              C-23 -8.9, -8.2 -13, 0 -10.3&#10;              C8.6 -13.2, 23.5 -8.4, 24 1.9&#10;              C19.2 8.4, -19.2 8.4, -24 1.9 Z" fill="url(#pm-snow-belly)"/>
+      <path d="M-21.1 0.2&#10;              C-20.2 -9.4, -7.2 -12.7, 0 -10.1&#10;              C7.7 -13, 20.6 -8.9, 21.1 0.2&#10;              C11 3.4, -11 3.4, -21.1 0.2 Z" fill="#ffffff"/>
+      <g transform="rotate(16)">
+        <path d="M-7 5 L-3 5 L-5 22.1 Z" fill="url(#pm-icicle)"/>
+        <path d="M3.5 5 L6.6 5 L5 30.1 Z" fill="url(#pm-icicle)"/>
+      </g>
+    </g>
+  </g>
+  <g>
+    <use transform="translate(1336 242) rotate(10) scale(1.2)" xlink:href="#plum-full"/>
+    <use transform="translate(1294 226) rotate(-16) scale(1)" xlink:href="#plum-side"/>
+    <use transform="translate(1258 256) rotate(18) scale(1.1)" xlink:href="#plum-full"/>
+    <use transform="translate(1218 166) rotate(-8) scale(1.2)" xlink:href="#plum-full"/>
+    <use transform="translate(1174 158) rotate(22) scale(1)" xlink:href="#plum-frost"/>
+    <use transform="translate(1142 218) rotate(12) scale(1.2)" xlink:href="#plum-full"/>
+    <use transform="translate(1112 152) rotate(-14) scale(1.1)" xlink:href="#plum-full"/>
+    <use transform="translate(1086 146) rotate(24) scale(1)" xlink:href="#plum-side"/>
+    <use transform="translate(1052 222) rotate(-10) scale(1.1)" xlink:href="#plum-full"/>
+    <use transform="translate(1092 260) rotate(16) scale(1.1)" xlink:href="#plum-full"/>
+    <use transform="translate(1148 318) rotate(-12) scale(1.1)" xlink:href="#plum-full"/>
+    <use transform="translate(1124 306) rotate(20) scale(0.9)" xlink:href="#plum-frost"/>
+    <use transform="translate(1168 128) rotate(-18) scale(1)" xlink:href="#plum-side"/>
+    <use transform="translate(1112 88) rotate(14) scale(0.9)" xlink:href="#plum-frost"/>
+    <use transform="translate(1054 50) rotate(-28) scale(0.9)" xlink:href="#plum-bud"/>
+    <use transform="translate(1050 92) rotate(20) scale(1)" xlink:href="#plum-full"/>
+    <use transform="translate(996 44) rotate(-34) scale(0.9)" xlink:href="#plum-bud"/>
+    <use transform="translate(1020 136) rotate(-22) scale(0.9)" xlink:href="#plum-bud"/>
+    <use transform="translate(1310 134) rotate(12) scale(0.9)" xlink:href="#plum-frost"/>
+    <use transform="translate(1302 122) rotate(-16) scale(0.8)" xlink:href="#plum-bud"/>
+    <use transform="translate(978 214) rotate(14) scale(1)" xlink:href="#plum-full"/>
+    <use transform="translate(932 204) rotate(-18) scale(0.9)" xlink:href="#plum-frost"/>
+    <use transform="translate(894 196) rotate(-38) scale(0.9)" xlink:href="#plum-bud"/>
+    <use transform="translate(982 168) rotate(-26) scale(0.9)" xlink:href="#plum-bud"/>
+    <use transform="translate(1016 316) rotate(-12) scale(1)" xlink:href="#plum-full"/>
+    <use transform="translate(948 294) rotate(-32) scale(0.9)" xlink:href="#plum-bud"/>
+    <use transform="translate(1304 304) rotate(18) scale(1)" xlink:href="#plum-side"/>
+    <use transform="translate(1346 292) rotate(32) scale(0.8)" xlink:href="#plum-bud"/>
+  </g>
+</svg>

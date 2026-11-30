@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168">
+  <defs>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff0b8"/>
+      <stop offset=".42" stop-color="#ffce91"/>
+      <stop offset=".78" stop-color="#f0a273"/>
+      <stop offset="1" stop-color="#df7d65"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="84" cy="84" r="80"/></clipPath>
+    <pattern id="grain" width="32" height="23" patternUnits="userSpaceOnUse">
+      <path d="M3 5h.4m7 10h.5m4-11h.9m6 13h.7m5-9h.6M4 21h.4m24 1h.9" fill="none" stroke="#a85b62" stroke-linecap="round" opacity=".28"/>
+      <path d="M7 7h.5m12 1h.5m7 5h.6m-12 7h.6" fill="none" stroke="#fff2c9" stroke-linecap="round" opacity=".62"/>
+    </pattern>
+  </defs>
+  <circle cx="84" cy="84" r="83" fill="none" stroke="#ffcf9b" opacity=".35"/>
+  <circle cx="84" cy="84" r="80" fill="url(#light)"/>
+  <g clip-path="url(#disc)">
+    <path d="M0 103h168m-168 9h168m-168 8h168m-168 7h168m-168 6h168m-168 6h168m-168 5h168m-168 5h168m-168 4h168m-168 4h168" fill="none" stroke="#ac5662" stroke-width="1" opacity=".34"/>
+    <path d="M24 87h46m56 5h26M34 99h81m12 9h27" fill="none" stroke="#ffffd2" stroke-width=".6" opacity=".43"/>
+    <path d="M0 0h168v168H0z" fill="url(#grain)"/>
+  </g>
+  <path d="M20 41a77 77 0 0 1 111-18" fill="none" stroke="#fff7c9" stroke-linecap="round" opacity=".72"/>
+</svg>

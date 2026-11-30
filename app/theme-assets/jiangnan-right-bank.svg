@@ -1,0 +1,73 @@
+<svg viewBox="985 420 459 324" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="jn-wall-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f4551"/>
+      <stop offset="100%" stop-color="#192a35"/>
+    </linearGradient>
+    <linearGradient id="jn-wall-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c535f"/>
+      <stop offset="100%" stop-color="#223642"/>
+    </linearGradient>
+    <linearGradient id="jn-roof-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d3542"/>
+      <stop offset="35%" stop-color="#10202b"/>
+      <stop offset="100%" stop-color="#08131a"/>
+    </linearGradient>
+    <radialGradient id="jn-win-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c062" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#e09a40" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0d1f29" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="jn-win-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe5a3" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#e59d43" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#9e531d" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <path d="M1450 742 V428 H1372 V464 H1314 V502 H1258 V540 H1214 V742 Z" fill="url(#jn-wall-b)"/>
+    <path d="M1454 428 H1366 L1372 417 H1454 Z M1378 464 H1308 L1314 454 H1378 Z M1320 502 H1252 L1258 492 H1320 Z M1264 540 H1208 L1214 531 H1264 Z" fill="#0a1822" stroke="#7cb4bf" stroke-opacity="0.30" stroke-width="0.9"/>
+    <rect x="1126" y="544" width="234" height="198" fill="url(#jn-wall-a)"/>
+    <rect x="1084" y="622" width="60" height="120" fill="url(#jn-wall-b)"/>
+    <rect x="1080" y="718" width="370" height="24" fill="#11232e"/>
+    <path d="M1116 548 C1172 536, 1216 508, 1246 476 C1280 508, 1326 534, 1388 544 C1376 554, 1356 558, 1336 556 L1154 556 C1136 558, 1122 554, 1116 548 Z" fill="url(#jn-roof-dark)"/>
+    <path d="M1116 548 C1172 536, 1216 508, 1246 476 C1280 508, 1326 534, 1388 544" stroke="#8fc8d4" stroke-opacity="0.38" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M1076 626 C1140 618, 1246 616, 1368 626 L1356 636 H1092 Z" fill="url(#jn-roof-dark)"/>
+    <path d="M1076 626 C1140 618, 1246 616, 1368 626" stroke="#8fc8d4" stroke-opacity="0.32" stroke-width="1.1"/>
+    <g>
+      <line x1="1218" y1="503.2" x2="1139.2" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1221.5" y1="500.8" x2="1152.8" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1225" y1="498.4" x2="1166.4" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1228.5" y1="496" x2="1180" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1232" y1="493.6" x2="1193.6" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1235.5" y1="491.2" x2="1207.2" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1239" y1="488.8" x2="1220.8" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1242.5" y1="486.4" x2="1234.4" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1246" y1="484" x2="1248" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1249.5" y1="486.4" x2="1261.6" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1253" y1="488.8" x2="1275.2" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1256.5" y1="491.2" x2="1288.8" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1260" y1="493.6" x2="1302.4" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1263.5" y1="496" x2="1316" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1267" y1="498.4" x2="1329.6" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1270.5" y1="500.8" x2="1343.2" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+      <line x1="1274" y1="503.2" x2="1356.8" y2="552" stroke="#7ab2be" stroke-opacity="0.18" stroke-width="0.85"/>
+    </g>
+    <g>
+      <circle cx="1244" cy="586" r="52" fill="url(#jn-win-halo)"/>
+      <circle cx="1244" cy="586" r="22" fill="url(#jn-win-glow)" stroke="#182a36" stroke-width="2.6"/>
+      <path d="M1244 564 V608 M1222 586 H1266 M1229 571 L1259 601 M1259 571 L1229 601" stroke="#263844" stroke-width="1.2"/>
+      <circle cx="1244" cy="586" r="9" fill="none" stroke="#263844" stroke-width="1.2"/>
+    </g>
+    <g>
+      <circle cx="1180" cy="672" r="44" fill="url(#jn-win-halo)"/>
+      <rect x="1158" y="652" width="44" height="40" rx="2" fill="url(#jn-win-glow)" stroke="#182a36" stroke-width="2.2"/>
+      <path d="M1172 652 V692 M1188 652 V692 M1158 665 H1202 M1158 678 H1202" stroke="#263844" stroke-width="1.2"/>
+    </g>
+    <g>
+      <circle cx="1294" cy="672" r="36" fill="url(#jn-win-halo)"/>
+      <rect x="1280" y="656" width="28" height="32" rx="1.5" fill="url(#jn-win-glow)" stroke="#182a36" stroke-width="2"/>
+      <path d="M1294 656 V688 M1280 668 H1308 M1280 678 H1308" stroke="#263844" stroke-width="1.1"/>
+    </g>
+  </g>
+</svg>

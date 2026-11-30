@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 324 246" fill="none">
+  <defs>
+    <linearGradient id="bm-canopy-tone" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#315842"/>
+      <stop offset="1" stop-color="#8eab91"/>
+    </linearGradient>
+    <path id="bm-canopy-leaves" d="M0 0Q19-21 58-19Q34-11 0 0ZM0 0Q27-17 73 2Q47 7 0 0ZM0 0Q41 3 83 34Q43 27 0 0ZM0 0Q27 12 58 50Q21 35 0 0ZM0 0Q11 14 18 43Q-1 24 0 0ZM0 0Q-9-10-4-34Q7-13 0 0Z"/>
+  </defs>
+  <g fill="url(#bm-canopy-tone)">
+    <path d="M-11-21C57 15 82 45 113 69C140 88 194 103 243 121M27-2Q49 60 73 94T98 158M55 24Q113 35 163 51M103 61Q143 112 147 144M160 96Q197 103 218 96" fill="none" stroke="#4d7359" stroke-width="3.2" stroke-linecap="round" opacity=".48"/>
+    <use xlink:href="#bm-canopy-leaves" transform="translate(70 87) rotate(46) scale(.78)" opacity=".48"/>
+    <use xlink:href="#bm-canopy-leaves" transform="translate(101 153) rotate(37) scale(.68)" opacity=".27"/>
+    <use xlink:href="#bm-canopy-leaves" transform="translate(148 140) rotate(31) scale(.91)" opacity=".45"/>
+    <use xlink:href="#bm-canopy-leaves" transform="translate(116 75) rotate(9) scale(1.14)" opacity=".52"/>
+    <use xlink:href="#bm-canopy-leaves" transform="translate(161 50) rotate(-8) scale(1.02)" opacity=".51"/>
+    <use xlink:href="#bm-canopy-leaves" transform="translate(215 96) rotate(-17) scale(.87)" opacity=".38"/>
+    <use xlink:href="#bm-canopy-leaves" transform="translate(238 118) rotate(38) scale(.88)" opacity=".33"/>
+    <use xlink:href="#bm-canopy-leaves" transform="translate(53 36) rotate(72) scale(.58)" opacity=".41"/>
+  </g>
+</svg>

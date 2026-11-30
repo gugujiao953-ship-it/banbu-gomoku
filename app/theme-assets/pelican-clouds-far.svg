@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="none" fill="none">
   <defs><linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6f4f70" stop-opacity=".42"/><stop offset="1" stop-color="#c78e8d" stop-opacity=".28"/></linearGradient></defs>
   <path d="M105 151C146 133 180 140 211 125S255 127 281 121S324 135 346 133L423 146C357 153 323 164 264 159S162 165 105 151ZM591 101C622 84 654 94 681 80S724 91 747 87L825 99C750 111 704 112 656 108Z" fill="url(#cloud)"/>
-  <path d="M133 156C181 162 229 153 265 158S346 160 384 151M621 107C674 115 722 105 778 106" stroke="#f4b996" stroke-width="1.5" opacity=".3"/>
+  <path d="M7 205c52-10 66-8 96-15s61 1 93-5l53 7c-30 9-100 16-140 12-35 2-69 6-102 1ZM491 185c42-12 66-8 93-17s49-3 77-8l52 8c-71 10-146 25-222 17Z" fill="url(#cloud)" opacity=".55"/>
+  <path d="M133 156C181 162 229 153 265 158S346 160 384 151M621 107C674 115 722 105 778 106M24 206c37 2 56-7 81-5m413-16 81-8 32-5" stroke="#f4b996" stroke-width="1.5" stroke-linecap="round" opacity=".3"/>
 </svg>

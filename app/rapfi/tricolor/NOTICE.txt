@@ -1,0 +1,33 @@
+Rapfi 0.44.01 with fixed neutral walls for the three-color variant.
+See GPL-3.0.txt, LICENSE-RAPFI-NETWORKS.txt, source.patch, and manifest.json.
+
+Pinned Rapfi source
+https://github.com/dhbloo/rapfi/tree/1387d11312190ec66665d361ff07a7c70221b78a
+
+Apply scripts/rapfi-04401-native-command-latency.patch and
+scripts/rapfi-04401-thread-exit-order.patch from the application source,
+then apply source.patch and scripts/rapfi-04401-board-size.patch in that order.
+The manifest records each patch's SHA-256 value.
+
+Extract bytes [0, 4765) from rapfi-single-simd128.data to Networks/config.toml.
+Extract bytes [4765, 62389) to Networks/model260809.bin.
+Use these two lines in Networks/wasm_preloads.txt
+
+config.toml@config.toml
+model260809.bin@model260809.bin
+
+Build Rapfi with Emscripten 4.0.8, its CMake toolchain, and Ninja.
+Set the CMake options recorded in manifest.json and use -flto for compilation
+and linking. Deploy the JavaScript, Wasm, and .data files together.
+
+For the scalar runtime, apply scalar.patch after the patches above, disable
+USE_WASM_SIMD, and set the scalar compiler and linker flags in manifest.json.
+Run Binaryen wasm-opt with --signext-lowering on the scalar WebAssembly
+output to emit the older instruction and section format.
+Append this registration to the generated rapfi-single.js before lowering it
+with Babel preset-env (Chrome 64, sourceType: script, modules: false).
+
+if (typeof self !== 'undefined') self.RapfiWallScalar = Rapfi;
+
+Deploy rapfi-single.js and rapfi-single.wasm. Its generated .data has the
+same bytes as rapfi-single-simd128.data and is shared with the SIMD runtime.

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 330 900" fill="none">
+  <defs>
+    <radialGradient id="bm-ground-mist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eef4ec" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#e6efe3" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#dfe8dc" stop-opacity="0"/>
+    </radialGradient>
+    <g id="bm-leaf-spray" fill="url(#bm-reed-tone)">
+      <path d="M0 0Q25-34 62-39Q34-33 0 0ZM0 0Q27-28 78-17Q40-13 0 0ZM0 0Q36-10 89 13Q40 12 0 0ZM0 0Q32 5 66 39Q26 26 0 0ZM0 0Q18 20 32 56Q9 39 0 0ZM0 0Q-9-27 7-45Q4-22 0 0ZM0 0Q1 24-12 43Q-14 21 0 0Z"/>
+      <path d="M28-7Q45-18 61-20M11 6Q33 23 48 32" stroke="#a7bca5" stroke-opacity=".5"/>
+    </g>
+    <g id="bm-reed">
+      <path d="M-14 900C-9 750 1 662 7 597C16 496 20 348 29 259Q37 146 57 14L60 0L66 0Q47 119 43 258C37 358 31 503 24 601Q13 776 13 900Z" fill="url(#bm-reed-tone)"/>
+      <path d="M-5 899Q0 765 17 582T41 263Q48 122 61 14" stroke="#dbe9d6" stroke-width="2" stroke-opacity=".4"/>
+      <path d="M-1 740Q10 743 19 740M4 673Q15 676 23 673M11 588Q22 592 29 588M15 514Q24 520 33 516M21 428Q32 431 39 426M25 365Q35 367 43 362M29 281Q39 285 44 279M39 202Q47 205 52 200M46 123Q53 126 58 121M51 82Q57 84 63 78M56 42Q61 45 67 39" stroke="#254735" stroke-width="3.1" stroke-linecap="round" opacity=".8"/>
+      <path d="M22 428Q49 363 159 330M25 366Q-4 318-43 301M28 281Q59 221 175 204M37 204Q78 166 123 151M45 126Q23 81-9 72M14 590Q49 541 116 527" stroke="#4b7158" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <linearGradient id="bm-reed-tone">
+      <stop offset="0" stop-color="#254b38"/>
+      <stop offset=".42" stop-color="#6b9477"/>
+      <stop offset=".68" stop-color="#466f55"/>
+      <stop offset="1" stop-color="#284e3a"/>
+    </linearGradient>
+    <linearGradient id="bm-rock-grad-r" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#546d5f" stop-opacity="0.52"/>
+      <stop offset="58%" stop-color="#2f483b" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#192e24" stop-opacity="0.70"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(330 0) scale(-1 1)">
+    <g>
+      <g transform="translate(140 125) scale(0.87)" opacity="0.36">
+        <use transform="translate(0 0)" xlink:href="#bm-reed"/>
+        <use transform="translate(71 252) rotate(-13) scale(.85)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(125 213) rotate(6) scale(.95)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(82 161) rotate(-20) scale(.7)" xlink:href="#bm-leaf-spray" opacity="0.83"/>
+        <use transform="translate(102 354) rotate(13) scale(.9)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(49 379) rotate(-8) scale(.81)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(74 550) rotate(-12) scale(.69)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(108 529) rotate(21) scale(.66)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(5 338) scale(-.78 .78)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(46 83) rotate(17) scale(.82)" xlink:href="#bm-leaf-spray" opacity="0.84"/>
+      </g>
+      <g transform="translate(48 106) scale(0.88)" opacity="0.57">
+        <use transform="translate(0 0)" xlink:href="#bm-reed"/>
+        <use transform="translate(71 252) rotate(-13) scale(.85)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(125 213) rotate(6) scale(.95)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(82 161) rotate(-20) scale(.7)" xlink:href="#bm-leaf-spray" opacity="0.83"/>
+        <use transform="translate(102 354) rotate(13) scale(.9)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(49 379) rotate(-8) scale(.81)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(74 550) rotate(-12) scale(.69)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(108 529) rotate(21) scale(.66)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(5 338) scale(-.78 .78)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(46 83) rotate(17) scale(.82)" xlink:href="#bm-leaf-spray" opacity="0.84"/>
+      </g>
+      <g transform="translate(4 1) scale(1)" opacity="1">
+        <use transform="translate(0 0)" xlink:href="#bm-reed"/>
+        <use transform="translate(71 252) rotate(-13) scale(.85)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(125 213) rotate(6) scale(.95)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(82 161) rotate(-20) scale(.7)" xlink:href="#bm-leaf-spray" opacity="0.83"/>
+        <use transform="translate(102 354) rotate(13) scale(.9)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(49 379) rotate(-8) scale(.81)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(74 550) rotate(-12) scale(.69)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(108 529) rotate(21) scale(.66)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(5 338) scale(-.78 .78)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(46 83) rotate(17) scale(.82)" xlink:href="#bm-leaf-spray" opacity="0.84"/>
+      </g>
+      <g transform="translate(206 245) scale(0.73)" opacity="0.25">
+        <use transform="translate(0 0)" xlink:href="#bm-reed"/>
+        <use transform="translate(71 252) rotate(-13) scale(.85)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(125 213) rotate(6) scale(.95)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(82 161) rotate(-20) scale(.7)" xlink:href="#bm-leaf-spray" opacity="0.83"/>
+        <use transform="translate(102 354) rotate(13) scale(.9)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(49 379) rotate(-8) scale(.81)" xlink:href="#bm-leaf-spray"/>
+        <use transform="translate(74 550) rotate(-12) scale(.69)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(108 529) rotate(21) scale(.66)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(5 338) scale(-.78 .78)" xlink:href="#bm-leaf-spray" opacity="0.8"/>
+        <use transform="translate(46 83) rotate(17) scale(.82)" xlink:href="#bm-leaf-spray" opacity="0.84"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(-1110 0)">
+    <g>
+      <path d="M1456 900 L1456 786 C1416 772 1372 780 1336 802 C1304 794 1266 814 1236 844 C1210 868 1188 884 1164 900 Z" fill="url(#bm-rock-grad-r)"/>
+      <path d="M1422 808 C1392 804 1364 816 1340 838 M1364 824 C1334 822 1304 838 1276 862" stroke="#193025" stroke-opacity="0.30" stroke-width="1.2" stroke-linecap="round"/>
+      <g fill="#1d3c2e" fill-opacity="0.52">
+        <ellipse cx="1386" cy="790" rx="4.0" ry="2.1" transform="rotate(10 1386 790)"/>
+        <ellipse cx="1368" cy="796" rx="3.2" ry="1.8" transform="rotate(-14 1368 796)"/>
+        <ellipse cx="1308" cy="810" rx="3.8" ry="2.0" transform="rotate(-10 1308 810)"/>
+      </g>
+      <ellipse cx="1268" cy="894" rx="154" ry="26" fill="url(#bm-ground-mist)"/>
+    </g>
+  </g>
+  <g transform="translate(95 800) rotate(-2) scale(1.62)">
+    <path d="M1.8 1.0 L16 0.5 L18 1.8 L34.2 1.0 L35.5 3.4 L34.9 18 L35.4 33.8 L33.6 35.4 L19 34.8 L16.8 35.6 L2.2 35.1 L0.7 32.8 L1.3 17 L0.6 3.2 Z" fill="#a43429" fill-opacity="0.88"/>
+    <g stroke="#f4f7f2" fill="none" stroke-linecap="square" stroke-linejoin="miter" stroke-opacity="0.92">
+      <rect x="3.4" y="3.4" width="29.2" height="29.2" rx="0.6" stroke-width="1.0"/>
+      <g stroke-width="1.25">
+        <path d="M21.4 7.8 L21.4 27.6 M21.4 11.4 H24.6 M19.8 7.8 L22.6 11.2"/>
+        <path d="M27.4 7.8 L27.4 27.6 M27.4 11.4 H30.2 M25.8 7.8 L28.6 11.2"/>
+      </g>
+      <g stroke-width="1.15">
+        <path d="M6.8 8.4 H12.4 M9.6 6.6 V11.8 M6.8 12.2 H12.4"/>
+        <rect x="7.4" y="15.2" width="4.4" height="11.4"/>
+        <line x1="7.4" y1="20.8" x2="11.8" y2="20.8"/>
+        <path d="M14.2 8.2 H17.4 V27.0 H14.8 M14.4 14.4 H16.8 M14.4 20.6 H16.8"/>
+      </g>
+    </g>
+    <circle cx="31.2" cy="4.0" r="0.85" fill="#dfe8dc"/>
+    <circle cx="4.2" cy="29.8" r="0.80" fill="#dfe8dc"/>
+    <circle cx="18.2" cy="18.4" r="0.65" fill="#dfe8dc" fill-opacity="0.78"/>
+  </g>
+</svg>

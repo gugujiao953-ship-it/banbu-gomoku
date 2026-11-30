@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -10 16 20">
+  <defs>
+    <radialGradient id="petal" cx="38%" cy="32%" r="70%">
+      <stop stop-color="#ed9ab0"/>
+      <stop offset=".62" stop-color="#c44b66"/>
+      <stop offset="1" stop-color="#962944"/>
+    </radialGradient>
+  </defs>
+  <path d="M0 -8C5.5 -6 6.8 1 2.2 6.5C-1.8 9.2 -6.2 4.5 -5.6 -1.5C-5.2 -6 -2.5 -8.5 0 -8Z" fill="url(#petal)"/>
+</svg>

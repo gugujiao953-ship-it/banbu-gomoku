@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 165" fill="none">
+  <defs>
+    <radialGradient id="ds-jelly-gonad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7e2b5" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#dfb874" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#7ee0ed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ds-jelly-inner" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#d8f8fc" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#7ee0ed" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a293d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ds-jelly-outer" cx="46%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#e4fbff" stop-opacity="0.48"/>
+      <stop offset="32%" stop-color="#7ee0ed" stop-opacity="0.26"/>
+      <stop offset="72%" stop-color="#1c6d85" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0b2f45" stop-opacity="0.04"/>
+    </radialGradient>
+    <linearGradient id="ds-oral-arm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8f8fc" stop-opacity="0.44"/>
+      <stop offset="55%" stop-color="#7ee0ed" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7ee0ed" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(110 35) rotate(12) scale(.53)" opacity="0.72">
+    <g>
+      <path d="M-40 2C-38-23-22-38-1-38C22-39 38-24 40 2C31 16 15 20 0 18C-15 20-31 15-40 2Z" fill="url(#ds-jelly-outer)" stroke="#a5eafa" stroke-opacity=".66" stroke-width=".9"/>
+      <path d="M-38 2Q-26 9-20 4Q-10 14 0 7Q10 14 20 4Q26 9 38 2M-34-1Q-28-25-1-37Q27-25 34-1M-23 6Q-19-24-1-37Q19-24 23 6M-10 9Q-8-22-1-37Q8-22 10 9" stroke="#9ee9fa" stroke-opacity=".55" stroke-width=".7"/>
+      <ellipse cy="1" rx="24" ry="10" fill="url(#ds-jelly-inner)"/>
+      <path d="M-30 10Q-31 28-21 47T-24 91M-17 15Q-8 28-14 44T-7 93M8 16Q0 35 12 52T8 108M25 12Q16 28 23 43T30 84M34 8Q38 25 30 48T35 72" stroke="url(#ds-oral-arm)" stroke-width="1.15" stroke-linecap="round"/>
+      <ellipse cx="-7" cy="3" rx="6" ry="4" fill="url(#ds-jelly-gonad)"/>
+      <ellipse cx="7" cy="3" rx="6" ry="4" fill="url(#ds-jelly-gonad)"/>
+    </g>
+  </g>
+  <g transform="translate(52 51) rotate(-8) scale(.88)">
+    <g>
+      <path d="M-40 2C-38-23-22-38-1-38C22-39 38-24 40 2C31 16 15 20 0 18C-15 20-31 15-40 2Z" fill="url(#ds-jelly-outer)" stroke="#a5eafa" stroke-opacity=".66" stroke-width=".9"/>
+      <path d="M-38 2Q-26 9-20 4Q-10 14 0 7Q10 14 20 4Q26 9 38 2M-34-1Q-28-25-1-37Q27-25 34-1M-23 6Q-19-24-1-37Q19-24 23 6M-10 9Q-8-22-1-37Q8-22 10 9" stroke="#9ee9fa" stroke-opacity=".55" stroke-width=".7"/>
+      <ellipse cy="1" rx="24" ry="10" fill="url(#ds-jelly-inner)"/>
+      <path d="M-30 10Q-31 28-21 47T-24 91M-17 15Q-8 28-14 44T-7 93M8 16Q0 35 12 52T8 108M25 12Q16 28 23 43T30 84M34 8Q38 25 30 48T35 72" stroke="url(#ds-oral-arm)" stroke-width="1.15" stroke-linecap="round"/>
+      <ellipse cx="-7" cy="3" rx="6" ry="4" fill="url(#ds-jelly-gonad)"/>
+      <ellipse cx="7" cy="3" rx="6" ry="4" fill="url(#ds-jelly-gonad)"/>
+    </g>
+  </g>
+</svg>

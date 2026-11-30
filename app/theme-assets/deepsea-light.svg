@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="ds-ray-bright" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0%" stop-color="#d8f8fc" stop-opacity="0.14"/>
+      <stop offset="28%" stop-color="#7ee0ed" stop-opacity="0.085"/>
+      <stop offset="72%" stop-color="#1d6580" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="#030a12" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ds-ray-soft" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0%" stop-color="#8ec5d6" stop-opacity="0.095"/>
+      <stop offset="45%" stop-color="#3689a3" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#030a12" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ds-surface-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7ee0ed" stop-opacity="0.04"/>
+      <stop offset="45%" stop-color="#d8f8fc" stop-opacity="0.24"/>
+      <stop offset="72%" stop-color="#8ec5d6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#7ee0ed" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M-40 24 C160 6 330 48 540 28 C760 8 930 52 1160 22 C1280 6 1380 24 1480 18 L1480 0 L-40 0 Z" fill="url(#ds-surface-sheen)" opacity="0.55"/>
+    <path d="M-40 38 C190 54 380 18 610 38 C850 58 1060 16 1280 40 C1370 50 1430 34 1480 30" stroke="#d8f8fc" stroke-opacity="0.22" stroke-width="1.2"/>
+    <path d="M-40 58 C220 38 440 70 720 48 C960 28 1180 66 1480 44" stroke="#8ec5d6" stroke-opacity="0.13" stroke-width="0.9"/>
+    <path d="M320 22 Q540 46 780 26 Q1020 6 1240 34" stroke="#d8f8fc" stroke-opacity="0.18" stroke-width="0.8" stroke-dasharray="28 18"/>
+  </g>
+  <g>
+    <polygon points="410,-10 500,-10 215,690 70,690" fill="url(#ds-ray-soft)" opacity="0.72"/>
+    <polygon points="565,-10 680,-10 390,770 210,770" fill="url(#ds-ray-bright)" opacity="0.90"/>
+    <polygon points="710,-10 785,-10 540,700 430,700" fill="url(#ds-ray-soft)" opacity="0.82"/>
+    <polygon points="820,-10 955,-10 720,820 535,820" fill="url(#ds-ray-bright)" opacity="1"/>
+    <polygon points="985,-10 1065,-10 890,710 770,710" fill="url(#ds-ray-soft)" opacity="0.78"/>
+    <polygon points="1110,-10 1230,-10 1095,780 935,780" fill="url(#ds-ray-bright)" opacity="0.85"/>
+    <polygon points="1275,-10 1355,-10 1295,620 1185,620" fill="url(#ds-ray-soft)" opacity="0.62"/>
+  </g>
+</svg>

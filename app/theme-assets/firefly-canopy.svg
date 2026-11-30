@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="ff-beam-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c6f7e4" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#8ad8bd" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#8ad8bd" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ff-bokeh-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe999" stop-opacity="0.56"/>
+      <stop offset="45%" stop-color="#d6f27e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d6f27e" stop-opacity="0"/>
+    </radialGradient>
+    <path id="ff-distant-trunk" d="M-42 0H25Q0 128 3 293Q5 516 37 708Q10 690-12 708Q-7 491-13 324Q-17 233-48 168L-87 99L-53 123L-19 207Q-25 113-42 0Z"/>
+  </defs>
+  <g fill="#081914">
+    <use transform="translate(55 -9) scale(1.42 1.08)" opacity="0.73" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(130 26) scale(0.5 1)" opacity="0.35" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(214 -16) scale(0.6 0.96)" opacity="0.48" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(291 -2) scale(0.43 0.95)" opacity="0.47" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(379 14) scale(0.78 0.92)" opacity="0.48" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(508 -22) scale(0.51 0.78)" opacity="0.3" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(922 -19) scale(0.42 0.84)" opacity="0.32" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(991 -7) scale(0.7 0.93)" opacity="0.48" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(1100 -24) scale(0.56 0.98)" opacity="0.55" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(1202 -29) scale(0.86 1.02)" opacity="0.6" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(1284 13) scale(0.74 1)" opacity="0.48" xlink:href="#ff-distant-trunk"/>
+    <use transform="translate(1406 -9) scale(1.44 1.09)" opacity="0.66" xlink:href="#ff-distant-trunk"/>
+  </g>
+  <g opacity=".62">
+    <polygon points="500,-30 610,-30 330,900 175,900" fill="url(#ff-beam-grad)"/>
+    <polygon points="625,-30 705,-30 505,900 395,900" fill="url(#ff-beam-grad)"/>
+    <polygon points="710,-30 785,-30 675,900 580,900" fill="url(#ff-beam-grad)"/>
+    <polygon points="795,-30 890,-30 925,900 795,900" fill="url(#ff-beam-grad)"/>
+    <polygon points="895,-30 985,-30 1165,900 1030,900" fill="url(#ff-beam-grad)"/>
+    <polygon points="990,-30 1065,-30 1370,900 1255,900" fill="url(#ff-beam-grad)"/>
+  </g>
+  <g>
+    <circle cx="250" cy="490" r="34" fill="url(#ff-bokeh-gold)"/>
+    <circle cx="380" cy="610" r="24" fill="url(#ff-bokeh-gold)"/>
+    <circle cx="1065" cy="560" r="30" fill="url(#ff-bokeh-gold)"/>
+    <circle cx="1195" cy="445" r="26" fill="url(#ff-bokeh-gold)"/>
+    <circle cx="695" cy="740" r="22" fill="url(#ff-bokeh-gold)"/>
+  </g>
+</svg>

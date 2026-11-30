@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 708 560 192" fill="none">
+  <defs>
+    <linearGradient id="rc-deckle-shadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#564733" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#564733" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rc-sheet-fold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8f4ea"/>
+      <stop offset="68%" stop-color="#efe6d5"/>
+      <stop offset="100%" stop-color="#e4d8c1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 726)">
+    <path d="M0 112 L52 108 L106 116 L162 126 L218 144 L268 174 L0 174 Z" fill="url(#rc-deckle-shadow)"/>
+    <path d="M0 104 L28 103 L42 106 L64 102 L86 108 L108 107 L128 113 L152 115 L172 123 L194 128 L216 139 L238 149 L258 174 L0 174 Z" fill="url(#rc-sheet-fold)" stroke="#8b795c" stroke-opacity="0.22" stroke-width="0.8"/>
+    <path d="M0 104 L28 103 L42 106 L64 102 L86 108 L108 107 L128 113 L152 115 L172 123 L194 128 L216 139 L238 149 L258 174" stroke="#fffdf7" stroke-opacity="0.72" stroke-width="1.1" transform="translate(0 1.2)"/>
+    <path d="M36 174 C76 154 118 136 168 124" stroke="#7c6a4d" stroke-opacity="0.14" stroke-width="0.75" stroke-dasharray="12 5"/>
+    <path d="M104 174 C138 158 174 146 212 138" stroke="#fffdf7" stroke-opacity="0.46" stroke-width="0.85"/>
+  </g>
+</svg>

@@ -1,0 +1,326 @@
+diff --git a/Rapfi/CMakeLists.txt b/Rapfi/CMakeLists.txt
+index 7661be3..a0ad47e 100644
+--- a/Rapfi/CMakeLists.txt
++++ b/Rapfi/CMakeLists.txt
+@@ -368,9 +368,10 @@ if(EMSCRIPTEN)
+         "-fexceptions "
+         "-flto "
+         "--pre-js ${CMAKE_SOURCE_DIR}/emscripten/preamble.js "
+-        "--closure=1 "
++        "--closure=0 "
+         "-s MODULARIZE=1 "
+         "-s EXPORT_NAME=Rapfi "
++        "-s EXPORT_ES6=1 "
+         "-s EXPORTED_FUNCTIONS=\"['_main','_gomocupLoopOnce','_emscripten_force_exit']\" "
+         "-s EXPORTED_RUNTIME_METHODS=\"['cwrap']\" "
+         "-s EXIT_RUNTIME=1 "
+diff --git a/Rapfi/command/gomocup.cpp b/Rapfi/command/gomocup.cpp
+index a04e5b7..c9f22ad 100644
+--- a/Rapfi/command/gomocup.cpp
++++ b/Rapfi/command/gomocup.cpp
+@@ -105,7 +105,7 @@ void think(Board                             &board,
+     options.multiPV             = multiPV;
+     options.balanceMode         = balanceMode;
+     options.swapable            = swapable;
+-    options.disableOpeningQuery = disableOpeningQuery;
++    options.disableOpeningQuery = disableOpeningQuery || board.hasWalls();
+ 
+     // If threads are pondering, stop them now and wait for them to finish.
+     // This must precede the config reload below: loadConfig quiesces the
+@@ -560,6 +560,19 @@ void getPosition(bool startThink)
+         }
+     }
+ 
++    std::vector<Pos> walls;
++    for (auto [pos, side] : position) {
++        if (side != WALL)
++            continue;
++        if (!board->isInBoard(pos) || std::count_if(position.begin(), position.end(), [wall = pos](const auto &entry) { return entry.first == wall; }) != 1) {
++            ERRORL("Invalid or overlapping wall.");
++            return;
++        }
++        walls.push_back(pos);
++    }
++    if (!walls.empty())
++        board->newGame(options.rule, walls);
++
+     // The first move (either real move or pass) is always considered as BLACK
+     Color selfColor = BLACK;
+     for (auto [pos, side] : position) {
+@@ -571,7 +584,7 @@ void getPosition(bool startThink)
+ 
+     // Put stones on board
+     for (auto [pos, side] : position) {
+-        if (side == WALL)  // Currently wall is not supported
++        if (side == WALL)
+             continue;
+ 
+         // Cap the total number of moves: one entry may add an extra pass plus
+@@ -653,6 +666,88 @@ void getBlock(bool remove = false)
+     }
+ }
+ 
++// Banbu: load a fixed-wall position with explicit colors and side to move.
++void setWallPosition()
++{
++    int side, count;
++    if (!(std::cin >> side >> count) || (side != 1 && side != 2)
++        || count < 1 || count > board->cellCount()) {
++        ERRORL("Invalid wall position header.");
++        return;
++    }
++    std::vector<Pos> walls;
++    std::vector<std::pair<Pos, Color>> stones;
++    std::array<bool, FULL_BOARD_CELL_COUNT> occupied {};
++    for (int i = 0; i < count; ++i) {
++        int x, y, piece;
++        if (!(std::cin >> x >> y >> piece) || x < 0 || y < 0 || x >= board->size()
++            || y >= board->size() || piece < 1 || piece > 3) {
++            ERRORL("Invalid wall position cell.");
++            return;
++        }
++        Pos pos {x, y};
++        if (occupied[pos]) {
++            ERRORL("Overlapping wall position cells.");
++            return;
++        }
++        occupied[pos] = true;
++        if (piece == 3)
++            walls.push_back(pos);
++        else
++            stones.emplace_back(pos, piece == 1 ? BLACK : WHITE);
++    }
++    if (walls.empty()) {
++        ERRORL("Wall position requires an obstacle.");
++        return;
++    }
++    board->newGame(options.rule, walls);
++    for (auto [pos, color] : stones) {
++        if (board->sideToMove() != color)
++            board->flipSide();
++        board->move(options.rule, pos);
++    }
++    if (board->sideToMove() != (side == 1 ? BLACK : WHITE))
++        board->flipSide();
++    std::cout << "WALLREADY" << std::endl;
++}
++
++void searchWallPosition()
++{
++    if (!board->hasWalls() || !board->nonPassMoveCount() || board->movesLeft() <= 0) {
++        ERRORL("No playable wall position.");
++        return;
++    }
++    options.multiPV = 1;
++    options.balanceMode = Search::SearchOptions::BALANCE_NONE;
++    options.swapable = false;
++    options.disableOpeningQuery = true;
++    Search::Engine.startThinking(*board, options, false, []() {
++        auto &thread = *Search::Engine.main();
++        Pos bestMove = Search::Engine.ctx.bestMove;
++        if (bestMove == Pos::NONE || !board->isInBoard(bestMove) || !board->isEmpty(bestMove)) {
++            ERRORL("No legal wall search result.");
++            return;
++        }
++        auto root = std::find_if(thread.rootMoves.begin(), thread.rootMoves.end(), [bestMove](const auto &move) {
++            return !move.pv.empty() && move.pv[0] == bestMove;
++        });
++        Value value = root != thread.rootMoves.end() && root->value != VALUE_NONE
++            ? root->value : Evaluation::evaluate(*board, options.rule);
++        std::cout << "WALLRESULT " << static_cast<int>(value) << ' ' << thread.selDepth
++                  << ' ' << Search::Engine.nodesSearched();
++        if (root != thread.rootMoves.end()) {
++            for (Pos pos : root->pv) {
++                if (!board->isInBoard(pos))
++                    break;
++                std::cout << ' ' << pos.x() << ',' << pos.y();
++            }
++        }
++        else
++            std::cout << ' ' << bestMove.x() << ',' << bestMove.y();
++        std::cout << std::endl;
++    });
++}
++
+ void nbest()
+ {
+     std::cin >> options.multiPV;
+@@ -892,6 +987,8 @@ bool runProtocol()
+     else if (cmd == "YXBLOCK")             CheckBoardOK([] { getBlock(false); });
+     else if (cmd == "YXBLOCKUNDO")         CheckBoardOK([] { getBlock(true); });
+     else if (cmd == "YXBLOCKRESET")        CheckBoardOK([] { options.blockMoves.clear(); });
++    else if (cmd == "YXWALLBOARD")         CheckBoardOK(setWallPosition);
++    else if (cmd == "YXWALLSEARCH")        CheckBoardOK(searchWallPosition);
+     else if (cmd == "YXNBEST")             CheckBoardOK(nbest);
+     else if (cmd == "YXSHOWFORBID")        CheckBoardOK(showForbid);
+     else if (cmd == "YXBALANCEONE")        CheckBoardOK([] { balance(Search::SearchOptions::BALANCE_ONE); });
+diff --git a/Rapfi/core/hash.cpp b/Rapfi/core/hash.cpp
+index 8cb357f..b84aecf 100644
+--- a/Rapfi/core/hash.cpp
++++ b/Rapfi/core/hash.cpp
+@@ -28,6 +28,7 @@ constexpr uint64_t ZOBRIST_SEED = 0xa52ca39782739747ULL;
+ 
+ HashKey zobrist[SIDE_NB][FULL_BOARD_CELL_COUNT];
+ HashKey zobristSide[SIDE_NB];
++HashKey zobristWall[FULL_BOARD_CELL_COUNT];
+ 
+ /// Fill the Zobrist tables with a deterministic stream of pseudo-random keys.
+ static void initZobrist(uint64_t seed)
+@@ -41,6 +42,8 @@ static void initZobrist(uint64_t seed)
+ 
+     zobristSide[BLACK] = prng();
+     zobristSide[WHITE] = prng();
++    for (auto &key : zobristWall)
++        key = prng();
+ }
+ 
+ /// Run `initZobrist` once at program start, before any board is constructed.
+diff --git a/Rapfi/core/hash.h b/Rapfi/core/hash.h
+index c5db7c0..117f94c 100644
+--- a/Rapfi/core/hash.h
++++ b/Rapfi/core/hash.h
+@@ -83,4 +83,7 @@ extern HashKey zobrist[SIDE_NB][FULL_BOARD_CELL_COUNT];
+ /// Per-side-to-move Zobrist key; XOR'd into the board hash when the side to move flips.
+ extern HashKey zobristSide[SIDE_NB];
+ 
++/// Per-cell key for fixed walls, included in the board hash.
++extern HashKey zobristWall[FULL_BOARD_CELL_COUNT];
++
+ }  // namespace Hash
+diff --git a/Rapfi/game/board.cpp b/Rapfi/game/board.cpp
+index 611ae26..0523127 100644
+--- a/Rapfi/game/board.cpp
++++ b/Rapfi/game/board.cpp
+@@ -41,7 +41,7 @@ bool checkP4(const Board *board)
+ {
+     // Every playable cell is either empty or holds a stone (passes occupy none), so the empty
+     // bitboard's population must equal the playable cells minus the stones placed.
+-    if (board->emptyCells().count() != board->cellCount() - board->nonPassMoveCount())
++    if (board->emptyCells().count() != board->movesLeft())
+         return false;
+ 
+     int p4[SIDE_NB][PATTERN4_NB] = {0};
+@@ -94,6 +94,7 @@ Board::Board(int boardSize, CandidateRange candRange)
+ Board::Board(const Board &other, Search::SearchThread *thread)
+     : boardSize(other.boardSize)
+     , boardCellCount(other.boardCellCount)
++    , wallCount(other.wallCount)
+     , moveCount(other.moveCount)
+     , passCount {other.passCount[0], other.passCount[1]}
+     , currentSide(other.currentSide)
+@@ -131,7 +132,7 @@ Board::Board(const Board &other, Search::SearchThread *thread)
+ }
+ 
+ template <Rule R>
+-void Board::newGame()
++void Board::newGame(const std::vector<Pos> &walls)
+ {
+     // Reset to an empty board, then compute every empty cell's patterns from scratch once;
+     // all later positions are reached incrementally through move()/undo(). Wall cells' array
+@@ -153,8 +154,14 @@ void Board::newGame()
+     passCount[WHITE]  = 0;
+     currentSide       = BLACK;
+     currentZobristKey = Hash::zobrist[BLACK][FULL_BOARD_CELL_COUNT - 1];
++    Bitboard wallCells {};
++    for (Pos wall : walls) {
++        wallCells.set(wall);
++        currentZobristKey ^= Hash::zobristWall[wall];
++    }
++    wallCount = static_cast<int>(walls.size());
+     for (Pos i = Pos::FULL_BOARD_START; i < Pos::FULL_BOARD_END; i++) {
+-        if (!i.isInBoard(boardSize, boardSize))
++        if (!i.isInBoard(boardSize, boardSize) || wallCells.test(i))
+             continue;
+ 
+         // Seed empty cells with both color bits set (encoding 11); walls keep 00. Placing a stone
+@@ -205,9 +212,9 @@ void Board::newGame()
+         evaluator_->initEmptyBoard();
+ }
+ 
+-template void Board::newGame<FREESTYLE>();
+-template void Board::newGame<STANDARD>();
+-template void Board::newGame<RENJU>();
++template void Board::newGame<FREESTYLE>(const std::vector<Pos> &);
++template void Board::newGame<STANDARD>(const std::vector<Pos> &);
++template void Board::newGame<RENJU>(const std::vector<Pos> &);
+ 
+ template <Rule R, Board::MoveType MT>
+ void Board::move(Pos pos)
+diff --git a/Rapfi/game/board.h b/Rapfi/game/board.h
+index b95dd27..4245f4d 100644
+--- a/Rapfi/game/board.h
++++ b/Rapfi/game/board.h
+@@ -31,6 +31,7 @@
+ #include <memory>
+ #include <string>
+ #include <utility>
++#include <vector>
+ 
+ namespace Search {
+ class SearchThread;
+@@ -142,7 +143,7 @@ public:
+     /// Initialize the board to an empty board state of rule R.
+     /// @tparam R Rule to initialize the board.
+     template <Rule R>
+-    void newGame();
++    void newGame(const std::vector<Pos> &walls = {});
+ 
+     /// Play a move and incrementally update the board state.
+     /// @param pos Pos to put the next stone. Pos::PASS is allowed.
+@@ -160,7 +161,7 @@ public:
+     void undo();
+ 
+     /// A dynamic dispatch version of newGame().
+-    void newGame(Rule rule);
++    void newGame(Rule rule, const std::vector<Pos> &walls = {});
+     /// A dynamic dispatch version of move().
+     void move(Rule rule, Pos pos);
+     /// A dynamic dispatch version of undo().
+@@ -328,7 +329,8 @@ public:
+     int   nonPassMoveCount() const { return moveCount - passMoveCount(); }
+     int   passMoveCount() const { return passCount[BLACK] + passCount[WHITE]; }
+     int   passMoveCountOfSide(Color side) const { return passCount[side]; }
+-    int   movesLeft() const { return boardCellCount - nonPassMoveCount(); };
++    int   movesLeft() const { return boardCellCount - wallCount - nonPassMoveCount(); }
++    bool  hasWalls() const { return wallCount != 0; }
+     Color sideToMove() const { return currentSide; }
+ 
+     /// Fetch the current board hash key.
+@@ -437,6 +439,7 @@ private:
+ 
+     int     boardSize;           ///< Side length of the board.
+     int     boardCellCount;      ///< Number of playable cells (boardSize^2).
++    int     wallCount = 0;       ///< Number of fixed interior walls.
+     int     moveCount;           ///< Number of moves played (stones + passes).
+     int     passCount[SIDE_NB];  ///< Number of passes by each side.
+     Color   currentSide;         ///< The side to move.
+@@ -538,12 +541,12 @@ inline uint64_t Board::getKeyAt(Pos pos, int dir) const
+     }
+ }
+ 
+-inline void Board::newGame(Rule rule)
++inline void Board::newGame(Rule rule, const std::vector<Pos> &walls)
+ {
+     switch (rule) {
+-    case FREESTYLE: return newGame<FREESTYLE>();
+-    case STANDARD: return newGame<STANDARD>();
+-    case RENJU: return newGame<RENJU>();
++    case FREESTYLE: return newGame<FREESTYLE>(walls);
++    case STANDARD: return newGame<STANDARD>(walls);
++    case RENJU: return newGame<RENJU>(walls);
+     default: assert(false && "invalid rule");
+     }
+ }
+diff --git a/Rapfi/search/searchthread.cpp b/Rapfi/search/searchthread.cpp
+index 2fe902d..725710e 100644
+--- a/Rapfi/search/searchthread.cpp
++++ b/Rapfi/search/searchthread.cpp
+@@ -162,7 +162,7 @@ void SearchThread::setBoardAndEvaluator(const Board &board)
+     this->board.reset();
+ 
+     // Setup evaluator in this thread
+-    if (!engine.evaluatorMaker)
++    if (!engine.evaluatorMaker || board.hasWalls())
+         evaluator.reset();
+     else {
+         const int  boardSize = board.size();

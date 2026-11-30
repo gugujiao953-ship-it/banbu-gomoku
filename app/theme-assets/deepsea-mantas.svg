@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="52 98 394 302" fill="none">
+  <defs>
+    <linearGradient id="ds-manta-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#164b68" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#092134" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#051320" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <g opacity="0.44">
+      <g transform="translate(382 132) rotate(-18) scale(0.36)">
+        <path d="M-120 12 C-66 -18 -28 -44 0 -40 C28 -44 66 -18 120 12 C74 16 40 26 12 48 L4 58 L2 142 L-2 142 L-4 58 L-12 48 C-40 26 -74 16 -120 12 Z" fill="#134561"/>
+      </g>
+    </g>
+    <g opacity="0.64">
+      <g transform="translate(152 152) rotate(-14) scale(0.56)">
+        <path d="M-130 14 C-74 -20 -32 -46 -12 -46 L-18 -64 L-6 -52 C0 -49 0 -49 6 -52 L18 -64 L12 -46 C32 -46 74 -20 130 14 C80 18 42 28 13 52 L3 62 L1 164 L-1 164 L-3 62 L-13 52 C-42 28 -80 18 -130 14 Z" fill="url(#ds-manta-body)"/>
+        <path d="M-116 11 C-68 -16 -30 -38 0 -38 C30 -38 68 -16 116 11" stroke="#8ec5d6" stroke-opacity="0.28" stroke-width="1.4"/>
+      </g>
+    </g>
+    <g>
+      <g transform="translate(248 232) rotate(-21) scale(0.86)">
+        <path d="M-136 16 C-80 -22 -34 -50 -13 -50 L-22 -72 C-14 -68 -9 -60 -7 -54 C-2 -52 2 -52 7 -54 C9 -60 14 -68 22 -72 L13 -50 C34 -50 80 -22 136 16 C82 20 44 30 14 55 L4 68 L1.4 186 L-1.4 186 L-4 68 L-14 55 C-44 30 -82 20 -136 16 Z" fill="url(#ds-manta-body)"/>
+        <path d="M-126 13 C-74 -19 -31 -43 0 -43 C31 -43 74 -19 126 13" stroke="#8ce4f1" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M-26 -24 C-16 -14 -10 -4 -7 12 M26 -24 C16 -14 10 -4 7 12" stroke="#7ee0ed" stroke-opacity="0.16" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M0 -34 L0 54" stroke="#8ec5d6" stroke-opacity="0.14" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

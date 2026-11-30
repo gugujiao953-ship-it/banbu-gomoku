@@ -1,33 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 200 430 130" preserveAspectRatio="none" fill="none">
-  <!-- 地面层（2026-10-08 从 scene-pelican-ride.svg 里拆出来单独立层）。
-       为什么要单独一层：这一层要**横贯整个视口**，而 .ts-ride 只有 17dvh×1.6288 宽
-       （手机竖屏约 234px，左右各留 78px），原来地面跟着 .ts-ride 走，
-       于是在屏幕下方缩成一块两边是「空气海」的孤岛（用户 10-08 点名）。
-       现在这层用 left:50% + margin-left:-50vw + width:100vw 铺满视口宽度，
-       纵向仍是场景坐标（y200..330），所以车轮压地线的高度一分不差。
-       ⚠ preserveAspectRatio="none" 是这一层成立的关键：SVG 默认 `xMidYMid meet`
-       （等比缩放后居中，会留黑边），上面别的素材因为长宽比与元素一致才没暴露这个问题；
-       这一层元素是 390×72（比例 5.4）、viewBox 是 430×130（比例 3.3），
-       不加 none 的话内容只会铺 238px 并居中——看上去还是一座孤岛。
-       横向拉伸会把山脊压扁一些——地平线本来就该横贯全屏，这样反而更对。
-       ⚠ 路面那条虚线（pelican-road.svg）已删除：它在车后凭空出现、再往后流走、又消失，
-       用户看了觉得奇怪（「你去了那个斑马线吧」）。前进感靠车轮自转 + 双腿蹬踏已经够了。 -->
+  <!-- The road edge at y=284 shares the rig's wheel baseline. -->
   <defs>
     <linearGradient id="pkRoad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a2f46"/>
-      <stop offset="1" stop-color="#241c2e"/>
+      <stop offset="0" stop-color="#6a4b5a"/>
+      <stop offset=".39" stop-color="#483340"/>
+      <stop offset="1" stop-color="#1a1224"/>
     </linearGradient>
-    <linearGradient id="pkHills" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4b3358" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#2e2140" stop-opacity=".95"/>
-    </linearGradient>
+    <pattern id="road-grain" width="56" height="27" patternUnits="userSpaceOnUse">
+      <path d="M4 12h4m10 8h.6m19-15h4m-4 14h6m-17-9h1m22 13h3M0 3h3" stroke="#f6c1a8" stroke-width=".65" stroke-linecap="round" opacity=".24"/>
+      <path d="M9 17h2m11-12h3m-22 21h6m18-3h3m16-13h3m2 4h1" stroke="#231828" stroke-width=".9" stroke-linecap="round" opacity=".4"/>
+    </pattern>
   </defs>
-
-  <!-- Distant foothills soften the transition from sky to road. -->
-  <path d="M0 235C31 224 51 238 77 221S124 229 153 214S203 225 228 212S275 230 307 217S373 229 430 211V330H0Z" fill="#9a6977" opacity=".36"/>
-  <!-- 远处山脊（给鹈鹕一个地平线） -->
-  <path d="M0 250c46-14 74-34 116-32s58 20 96 16 62-26 106-20 74 22 112 16v100H0Z" fill="url(#pkHills)"/>
-  <!-- 路面：上沿 y=284 就是车轮着地线（后轮中心 244 + 半径 40 = 284） -->
+  <path d="M0 280h430v5H0Z" fill="#2b2335"/>
+  <path d="M0 280h430" stroke="#c6958b" stroke-width="1" opacity=".41"/>
+  <path d="M28 280v-8m80 8v-6m229 6v-6m65 6v-8" stroke="#3a2b3b" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M28.5 278v-5m80 5v-3m229 3v-3m65 3v-5" stroke="#d7a18e" stroke-width=".7" stroke-linecap="round" opacity=".75"/>
   <path d="M0 284h430v46H0Z" fill="url(#pkRoad)"/>
-  <path d="M0 284h430" stroke="#ffcf9a" stroke-width="1.2" opacity=".28"/>
+  <path d="M0 284h430v36H0Z" fill="url(#road-grain)" opacity=".63"/>
+  <path d="M0 284h430" stroke="#efb89f" stroke-width="1.1" opacity=".59"/>
+  <path d="M0 290h430" stroke="#241a2d" stroke-width="1" opacity=".39"/>
+  <path d="M0 306h430" stroke="#f0b385" stroke-width="1.3" stroke-dasharray="15 26" opacity=".51"/>
 </svg>

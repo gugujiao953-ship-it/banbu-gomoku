@@ -1,0 +1,98 @@
+{
+  "version": "0.44.01",
+  "platform": "WebAssembly single thread (SIMD128 and scalar)",
+  "source": {
+    "upstream": "https://github.com/dhbloo/rapfi",
+    "commit": "1387d11312190ec66665d361ff07a7c70221b78a",
+    "archiveSha256": "cbd9f373d69d34ce4e1a68734b7651a7da25dd5d7d92da9a3173da6fc1ecab38",
+    "patches": [
+      {
+        "file": "scripts/rapfi-04401-native-command-latency.patch",
+        "sha256": "16afe6332d2c7157861af7f125a175b3721583efe9b6e0d11e1e202e9a7b9e7e"
+      },
+      {
+        "file": "scripts/rapfi-04401-thread-exit-order.patch",
+        "sha256": "846b83be24f92dce88201c00ce04ae53e9a5a7c65d1bdfb7fac3b34d42a29c79"
+      },
+      {
+        "file": "source.patch",
+        "sha256": "2bf078e7f3b3eebd13cb71466d9415b542edee61ed83fff72f850fb310009587"
+      },
+      {
+        "file": "scripts/rapfi-04401-board-size.patch",
+        "sha256": "a385514404d6929f7215c1a037fe36f65393c1e73a6ea2a361b5f68892cf192f"
+      }
+    ]
+  },
+  "networks": {
+    "upstream": "https://github.com/dhbloo/rapfi-networks",
+    "commit": "7eeb19b55219a48138756293f92211a1539bab4d"
+  },
+  "build": {
+    "emscripten": "4.0.8",
+    "emscriptenRevision": "70404efec4458b60b953bc8f1529f2fa112cdfd1",
+    "cmake": [
+      "CMAKE_BUILD_TYPE=Release",
+      "NO_COMMAND_MODULES=ON",
+      "NO_MULTI_THREADING=ON",
+      "USE_WASM_SIMD=ON",
+      "USE_WASM_SIMD_RELAXED=OFF"
+    ],
+    "scalar": {
+      "patch": {
+        "file": "scalar.patch",
+        "sha256": "1da0b48102d72105d0557b7670f69e3622c619e2405b4f143c5eb60b06931b87"
+      },
+      "cmake": [
+        "USE_WASM_SIMD=OFF"
+      ],
+      "compilerFlags": "-flto -mno-bulk-memory -mno-sign-ext",
+      "linkerFlags": "-flto -mno-bulk-memory -mno-sign-ext -sMIN_CHROME_VERSION=64 -sMIN_FIREFOX_VERSION=58 -sMIN_SAFARI_VERSION=110000 -sWASM_BIGINT=0",
+      "wasmOpt": [
+        "--signext-lowering"
+      ],
+      "sharedData": "rapfi-single-simd128.data"
+    }
+  },
+  "data": [
+    {
+      "file": "config.toml",
+      "offset": 0,
+      "bytes": 4765,
+      "sha256": "f1fab81f9d2b0e079adf98f0f70ddb4893a762fbac3445c01f43253faf6693e8"
+    },
+    {
+      "file": "model260809.bin",
+      "offset": 4765,
+      "bytes": 57624,
+      "sha256": "8d4f518c58f9c7abe017de383a87d2d7506c62936ea5188004b7eb1780b99393"
+    }
+  ],
+  "runtime": [
+    {
+      "file": "rapfi-single-simd128.js",
+      "bytes": 84478,
+      "sha256": "a5d91b6dc56cfb4ff63a51b98535e8cbe6b77a7adffbc4e7e6588cec63c4a6bf"
+    },
+    {
+      "file": "rapfi-single-simd128.wasm",
+      "bytes": 1189246,
+      "sha256": "8da6ddc15239bf4b650c70384bdb54b09574a2c4bf519199736b2b39abcdddeb"
+    },
+    {
+      "file": "rapfi-single-simd128.data",
+      "bytes": 62389,
+      "sha256": "f6195fdd12b082e7978b735bd896203efadebf2b6cbe1345b065ce4b94196097"
+    },
+    {
+      "file": "rapfi-single.js",
+      "bytes": 93211,
+      "sha256": "e761a51f1af1b3271d7fd64962f0107a2b3f3aa99a866d4f63a844f8bb739f57"
+    },
+    {
+      "file": "rapfi-single.wasm",
+      "bytes": 1146270,
+      "sha256": "2961088d8eb78cd897ade6e4ff94d464f6ffa8af0ef25f9b24333666156aa389"
+    }
+  ]
+}

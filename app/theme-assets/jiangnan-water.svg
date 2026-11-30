@@ -1,0 +1,108 @@
+<svg viewBox="0 444 1440 456" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="jn-mtn-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16313e" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#132a36" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="jn-mtn-near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e222d" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#132b37" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="jn-mist-grad-1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8bbac4" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#8bbac4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#142c38" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="jn-mist-grad-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a5d2d8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a5d2d8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0d1f29" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="jn-water-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1d27"/>
+      <stop offset="42%" stop-color="#0d2330"/>
+      <stop offset="100%" stop-color="#061017"/>
+    </linearGradient>
+    <linearGradient id="jn-ref-warm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8a74c" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f7cf7e" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#e8a74c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="jn-ref-moon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9ad4d6" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#cde9eb" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#9ad4d6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 578 C110 536, 205 498, 326 526 C446 554, 548 564, 668 538 C786 512, 876 476, 994 504 C1120 534, 1236 486, 1352 512 C1392 521, 1420 532, 1440 542 L1440 760 L0 760 Z" fill="url(#jn-mtn-far)"/>
+  <path d="M0 632 C125 588, 250 562, 386 606 C504 644, 626 654, 762 626 C892 598, 1004 552, 1142 586 C1260 616, 1356 576, 1440 596 L1440 770 L0 770 Z" fill="url(#jn-mtn-near)"/>
+  <g>
+    <path d="M0 568 C180 538, 360 598, 540 562 C720 526, 900 588, 1080 558 C1260 528, 1350 578, 1440 568 L1440 735 L0 735 Z" fill="url(#jn-mist-grad-1)"/>
+  </g>
+  <g>
+    <path d="M0 648 C220 622, 420 676, 650 642 C880 608, 1080 668, 1280 638 C1365 625, 1408 654, 1440 648 L1440 775 L0 775 Z" fill="url(#jn-mist-grad-2)"/>
+  </g>
+  <rect x="-120" y="742" width="1680" height="170" fill="url(#jn-water-grad)"/>
+  <line x1="-120" y1="742" x2="1560" y2="742" stroke="#7cb4bf" stroke-opacity="0.22" stroke-width="1"/>
+  <g opacity="0.56">
+    <g>
+      <rect x="167" y="750" width="49" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="176.8" y="758.4" width="36.5" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="177.5" y="768.6" width="42" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="176.8" y="780.6" width="29.4" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="177.5" y="794.4" width="34.9" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="187.3" y="810" width="22.4" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="177.6" y="827.4" width="27.9" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="187.3" y="846.6" width="15.4" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="188.1" y="867.6" width="20.8" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="326" y="752" width="37" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="335.3" y="760.4" width="25.4" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="335.6" y="770.6" width="31.9" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="334.3" y="782.6" width="20.3" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="334.6" y="796.4" width="26.8" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="343.9" y="812" width="15.2" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="333.7" y="829.4" width="21.6" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="506" y="762" width="33" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="515.1" y="770.4" width="21.8" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="515.2" y="780.6" width="28.5" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="513.9" y="792.6" width="17.3" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="514" y="806.4" width="24" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="523.1" y="822" width="12.8" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1155" y="752" width="43" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1164.5" y="760.4" width="31" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1165" y="770.6" width="36.9" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1164.1" y="782.6" width="24.9" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1164.6" y="796.4" width="30.8" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1174.1" y="812" width="18.8" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1164.1" y="829.4" width="24.8" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1173.6" y="848.6" width="12.7" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1221" y="756" width="39" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1230.4" y="764.4" width="27.3" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1230.7" y="774.6" width="33.6" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1229.6" y="786.6" width="21.8" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1229.9" y="800.4" width="28.1" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1239.3" y="816" width="16.4" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1229.2" y="833.4" width="22.7" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1044" y="752" width="61" height="2.4" rx="1.2" fill="url(#jn-ref-moon)"/>
+      <rect x="1054.2" y="760.4" width="47.5" height="2.4" rx="1.2" fill="url(#jn-ref-moon)"/>
+      <rect x="1055.5" y="770.6" width="52" height="2.4" rx="1.2" fill="url(#jn-ref-moon)"/>
+      <rect x="1055.2" y="782.6" width="38.6" height="1.7" rx="1.2" fill="url(#jn-ref-moon)"/>
+      <rect x="1056.5" y="796.4" width="43.1" height="1.7" rx="1.2" fill="url(#jn-ref-moon)"/>
+      <rect x="1066.7" y="812" width="29.6" height="1.7" rx="1.2" fill="url(#jn-ref-moon)"/>
+      <rect x="1057.4" y="829.4" width="34.1" height="1.7" rx="1.2" fill="url(#jn-ref-moon)"/>
+      <rect x="1067.7" y="848.6" width="20.6" height="1.7" rx="1.2" fill="url(#jn-ref-moon)"/>
+      <rect x="130" y="762" width="41" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="139.4" y="770.4" width="29.1" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="139.9" y="780.6" width="35.2" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="138.8" y="792.6" width="23.4" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="139.3" y="806.4" width="29.5" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="148.7" y="822" width="17.6" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1262" y="762" width="41" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1271.4" y="770.4" width="29.1" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1271.9" y="780.6" width="35.2" height="2.4" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1270.8" y="792.6" width="23.4" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1271.3" y="806.4" width="29.5" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+      <rect x="1280.7" y="822" width="17.6" height="1.7" rx="1.2" fill="url(#jn-ref-warm)"/>
+    </g>
+  </g>
+</svg>
