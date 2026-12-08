@@ -6,6 +6,8 @@
   "apk": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.2.1/banbu-gomoku-1.2.2.1-android-release.apk",
   "sha256": "254AD9C734D5F389C986A349A70BD8E52939BA4AF4AFC02B98287F2010A8BA19",
   "mirrors": {
-    "accel": "https://banbuwzq.site/wzq/releases/1.2.2.1/banbu-gomoku-1.2.2.1-android-release.apk"
+    "accel": "https://banbuwzq.site/wzq/releases/1.2.2.1/banbu-gomoku-1.2.2.1-android-release.apk",
+    "lanzou": "https://wwbwc.lanzouq.com/i4j1f4j0rgif",
+    "lanzouCode": "fmab"
   }
 }
