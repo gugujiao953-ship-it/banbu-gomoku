@@ -1,13 +1,13 @@
 {
-  "version": "1.2.2.1",
-  "tag": "v1.2.2.1",
-  "publishedAt": "2026-12-08T14:12:57Z",
-  "url": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/tag/v1.2.2.1",
-  "apk": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.2.1/banbu-gomoku-1.2.2.1-android-release.apk",
-  "sha256": "254AD9C734D5F389C986A349A70BD8E52939BA4AF4AFC02B98287F2010A8BA19",
+  "version": "1.2.2",
+  "tag": "v1.2.2",
+  "publishedAt": "2026-11-30T00:35:19Z",
+  "url": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/tag/v1.2.2",
+  "apk": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.2/banbu-gomoku-1.2.2-android-release.apk",
+  "sha256": "6300A304572B8F8B410300C3AB3BF0B11ABDDC98A7709DF681373FDEA85DECFA",
   "mirrors": {
-    "accel": "https://banbuwzq.site/wzq/releases/1.2.2.1/banbu-gomoku-1.2.2.1-android-release.apk",
-    "lanzou": "https://wwbwc.lanzouq.com/i4j1f4j0rgif",
-    "lanzouCode": "fmab"
+    "accel": "https://banbuwzq.site/wzq/releases/1.2.2/banbu-gomoku-1.2.2-android-release.apk",
+    "lanzou": "https://wwbwc.lanzouq.com/ienSZ4httsud",
+    "lanzouCode": "3huk"
   }
 }

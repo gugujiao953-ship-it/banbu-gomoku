@@ -3,8 +3,6 @@
  * The file intentionally stays dependency-free so it can run under Vite,
  * Capacitor's static server, and a normal offline web server. */
 const FULL_LOAD_TIMEOUT_MS = 30000;
-const RAPFI_SPEED_WINDOW_MS = 1000;
-const LIVE_PROGRESS_INTERVAL_MS = 16;
 let engine = null;
 let loading = false;
 let loadingVariant = null;
@@ -35,12 +33,12 @@ let nativeAllowed = false;
 let nativeBlocked = false;
 let nativeReady = false;
 let nativeVersion = null;
-let nativeAnalysisUpdates = false;
 let nativeCores = null;
 let nativeBigCores = null;
 let nativeAbi = null;
 let nativeMemoryLimitMb = null;
 let nativeDesktop = false;
+let nativeAutoThreads = null;
 let nativeAutoHashMb = null;
 let pendingNative = null;
 const NATIVE_START_TIMEOUT_MS = 20000;
@@ -125,13 +123,13 @@ let kataPendingOverhead = null;        // 主线程桥带回的已存标定值�
 let kataCalib = null;
 // 引擎当前摆着的局面（增量同步的基准，见 runKata 的 canIncrement）：
 // 持续分析不重摆全量，只发增量新落的棋子。
-let kataLiveKey = null;
-let kataResumeSequence = 0;
+let kataLive = { active: false, size: 15, rule: "renju", moves: [] };
 // **引擎棋盘可信度**：`kata-genmove_analyze` 会在引擎内部**真正落子**（gtp.cpp:2016
 // playChosenMove=true → :810 bot->makeMove）——落子轮结束后引擎盘面 = 我们记录的
 // 局面 + 它自己那一步，此时增量同步的基准是错的（会多出一颗幽灵子、行棋方错位，
 // 分析结果整体失真）。任何落子轮收尾/被打断都把基准标脏，下一轮全量重摆（几毫秒
 // 的管道开销，换正确性）；持续分析改用 kata-analyze（不落子）后正常路径不受影响。
+let kataLiveDirty = false;
 // **旧分析收尾行的确定性归属**（09-27 真机定位「只有第一次开在计算、点一手没反应」根因）：
 // 打断旧 genmove（换手/stop）后引擎 stopAndWait 会吐一个旧收尾行（play X / = X）。
 // 旧实现用布尔标志「丢下一个收尾行」——但收尾行到达时 active 可能恰好为空（stop
@@ -154,7 +152,6 @@ let kataSeenRoundAck = true;
 // 本轮 START 的 "OK" 应答到达前的输出一律丢弃（详见 parseOutput）。
 let rapfiRoundAckSeen = true;
 let rapfiPendingStartAcks = 0;
-let rapfiResumePosition = null;
 let rapfiWebIdleTimer = null;
 let rapfiWasmFlavor = null;
 const RAPFI_SETUP_TIMEOUT_MS = 30000;
@@ -233,17 +230,14 @@ function parseGtpVertex(token, size) {
 const isAlternatingSequence = (moves) => moves.every((point, index) => point.player === (index % 2 === 0 ? "black" : "white"));
 
 const post = (message) => self.postMessage(message);
-function analysisEngineSource(variant) {
+function postAnalysisFrame(message, request) {
+  const variant = message.variant;
   const flavor = variant === "native" ? (nativeDesktop ? "desktop" : nativeAbi)
     : variant === "kata" ? kataFlavor : variant === "ikatago" ? null : rapfiWasmFlavor;
   const version = variant === "native" ? nativeVersion : null;
-  return { variant, ...(flavor ? { flavor } : {}), ...(version ? { version } : {}) };
-}
-
-function postAnalysisFrame(message, request) {
   post({
     ...message,
-    engineSource: analysisEngineSource(message.variant),
+    engineSource: { variant, ...(flavor ? { flavor } : {}), ...(version ? { version } : {}) },
     engineBudgetMs: request.continuous && isKataFamily() ? 0 : request.timeMs,
   });
 }
@@ -375,7 +369,7 @@ function finish(request, move, stats, failureMessage) {
   // 8→4 with searchedCandidates, 2026-09-11: candidates appear ~1s earlier).
   // 具体过滤见 candidateVisible()（KataGo 走另一套：order 排序、无深度）。
   // 同步 WASM 的限时续轮保留跨轮节点数；原生及 pthread 持续搜索直接报告本次节点。
-  const cumulativeNodes = reportedNodes(request);
+  const cumulativeNodes = request.continuous ? reportedNodes(request) : (stats.totalNodes || stats.nodes || 0);
   if (request.continuous && !request.persistentRapfi) continuousNodesBase = cumulativeNodes;
   active = null;
   const candidates = (stats.candidates || []).slice()
@@ -407,7 +401,8 @@ function finish(request, move, stats, failureMessage) {
       depth: stats.depth || 0,
       selDepth: stats.selDepth || 0,
       nodes: cumulativeNodes,
-      speed: requestSpeed(request),
+      // 本轮结束时的节点速度：引擎自报的 SPEED 优先，否则按总节点/用时现算。
+      speed: requestSpeed({ stats, started: request.started }),
       elapsedMs,
       illegalRejected: 0,
       reason: isKataFamily() ? activeVariant : "rapfi",
@@ -421,9 +416,9 @@ function finish(request, move, stats, failureMessage) {
   drain();
 }
 
-function normalizeWinRate(value, percent = false) {
+function normalizeWinRate(value) {
   if (!Number.isFinite(value)) return undefined;
-  const normalized = percent || Math.abs(value) > 1 ? value / 100 : value;
+  const normalized = Math.abs(value) > 1 ? value / 100 : value;
   return Math.max(0, Math.min(1, normalized));
 }
 
@@ -467,9 +462,11 @@ function parseCoordinateList(value, size, player) {
   }).filter(Boolean);
 }
 
+// 节点速度（节点/秒）：优先用引擎自报的 INFO SPEED，它已经做过平滑；引擎这一轮
+// 还没打印过就按「总节点 / 已用时」现算，保证界面上始终有个可比的数字。
 // 多线程线程数：引擎支持运行时 `INFO THREAD_NUM n`（config 的 default_thread_num
 // 只在启动时读一次，改它得重做数据包）。request.threads 为 0/缺省 = 按设备自动取
-// 可用核心数；原生使用插件报告的核心数，WASM 还受预建线程池限制。
+// 一半核心；原生使用插件的实际核数，WASM 使用浏览器允许的核数。
 function threadCountFor(request) {
   const reported = typeof navigator !== "undefined" ? navigator.hardwareConcurrency : undefined;
   const browserCores = Number.isFinite(reported) && reported > 0 ? Math.max(1, Math.floor(reported)) : 4;
@@ -485,11 +482,34 @@ function threadCountFor(request) {
   // 手机常态不到 100k，别人能跑 225k）。原生要省电降温，请在「引擎线程数」里显式
   // 选 1 线程，而不是靠一个默认关的实验开关。
   if (!engineMultiAllowed && activeVariant !== "native") return 1;
-  // 自动和全核都使用可用核心数。大核档在拓扑未知时回退到自动。
+  // 0/缺省 = 自动（见下面的 auto 口径）；-2 = 大核；负数 = 全核；正数 = 指定。
+  // 「大核」是 09-17 新增：手机多是 4 大 + 4 小，Lazy SMP 每一层迭代都被最慢的线程拖住，
+  // 把小核算进来可能比只铺大核还慢。bigCores 由原生插件读 cpufreq 得出、App 随请求下发；
+  // 拿不到（网页版 / 机器同构）就退回「自动」档的行为。
   const requestedBig = Number(request.bigCores);
   const bigCores = Number.isFinite(requestedBig) && requestedBig > 0 ? requestedBig : nativeBigCores;
+  // 2026-11-09 用户要「自动能真的自动、并且界面上看得到几线程」：
+  // 自动从「一半核心」改成**有大小核就只铺大核**（小核会拖慢 Lazy SMP），同构机仍取一半；
+  // 结果夹在 2..8（超过 8 对 rapfi 收益递减、手机明显发热降频）。
+  // ⚠ 这段必须与 src/features/settings/engine-threads.ts 的 autoEngineThreads 完全同口径，
+  //   否则界面（engineThreadBadge）显示的数字和引擎实际线程数会对不上。
   const usableBig = Number.isFinite(bigCores) && Math.round(bigCores) > 0 && Math.round(bigCores) < cores ? Math.round(bigCores) : 0;
-  const wanted = requested === -2 ? usableBig || cores : !Number.isFinite(requested) || requested <= 0 ? cores : requested;
+  /* 网页版 wasm 多线程是另一套口径（2026-11-16）：浏览器只报逻辑核、没有大小核之分，
+     而且手机端这个开关默认关（上面已提前返回 1）。实测 12 核铺满 592K nps、
+     留一半只有 370K，所以自动档用到浏览器和预建线程池共同允许的上限。 */
+  const wasmMulti = activeVariant !== "native" && engineMultiAllowed;
+  const auto = wasmMulti
+    ? cores
+    : activeVariant === "native" && nativeDesktop && nativeAutoThreads !== null
+      ? Math.min(cores, nativeAutoThreads)
+    : activeVariant === "native" && (nativeAbi === "x86_64" || nativeAbi === "x64")
+      ? Math.min(8, cores)
+      : Math.max(2, Math.min(8, Math.min(usableBig > 0 ? usableBig : Math.round(cores / 2), cores)));
+  const wanted = !Number.isFinite(requested) || requested === 0
+    ? auto
+    : requested === -2
+      ? (usableBig > 0 ? usableBig : auto)
+      : requested < 0 ? cores : requested;
   // 16/24 是原生引擎的手动实验档；WebAssembly 仍受浏览器报告的核心数限制。
   const manualLimit = activeVariant === "native" && cores >= 4 ? Math.max(cores, 24) : cores;
   return Math.max(1, Math.min(Math.round(requested) > 0 ? manualLimit : cores, Math.round(wanted)));
@@ -497,8 +517,6 @@ function threadCountFor(request) {
 
 function requestSpeed(request) {
   const stats = request.stats || {};
-  // Once enabled, use the same rate in node, PV and completion frames.
-  if (request.rapfiSpeedSamples) return stats.recentSpeed;
   if (typeof stats.speed === "number" && stats.speed > 0) return stats.speed;
   const elapsedMs = performance.now() - (request.started || 0);
   const nodes = stats.totalNodes || stats.nodes || 0;
@@ -520,10 +538,10 @@ function requestSpeed(request) {
 let continuousNodesBase = 0;
 let continuousNodesKey = null;
 
-/** Panel searches also carry the record and node identity. */
+/** 同一局面的判据：轮到谁走、规则、以及整条着法序列。与 App 侧 currentPositionKey 同源。 */
 function continuousKey(request) {
   const moves = request.moves || [];
-  return `${request.analysisContextKey || ""}|${request.size}|${request.player}|${request.rule}|${moves.map((move) => `${move.row},${move.col},${move.player}`).join(" ")}`;
+  return `${request.size}|${request.player}|${request.rule}|${moves.map((move) => `${move.row},${move.col},${move.player}`).join(" ")}`;
 }
 
 /** 对外汇报的节点数：本局面跨轮累计 + 本轮搜索量。非持续分析恒为本轮量。 */
@@ -551,13 +569,13 @@ function parseInfo(text) {
   // "MESSAGE Speed 223K" 摘要行带 K 后缀，不挡住会把 223K 当成 223。
   const speed = text.match(/(?:^|\s)(?:SPEED|speed)\s+(\d+)\b/);
   const score = text.match(/(?:^|\s)(?:SCORE|score|VALUE|value|EVAL|eval|V)\s+(?:CP\s+)?(-?(?:\d+(?:\.\d+)?|\.\d+))/i);
-  const winRate = text.match(/(?:^|\s)(?:WINRATE|WR|WDL)\s*[:=]?\s*(-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s*(%)?/i);
+  const winRate = text.match(/(?:^|\s)(?:WINRATE|WR|WDL)\s*[:=]?\s*(-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s*%?/i);
   if (depth) result.depth = Number(depth[1]);
   if (selDepth) result.selDepth = Number(selDepth[1]);
   if (nodes) result.nodes = Number(nodes[1]);
   if (speed) result.speed = Number(speed[1]);
   if (score) result.score = Number(score[1]);
-  if (winRate) result.winRate = normalizeWinRate(Number(winRate[1]), winRate[2] === "%");
+  if (winRate) result.winRate = normalizeWinRate(Number(winRate[1]));
   return result;
 }
 
@@ -584,36 +602,6 @@ function rememberCandidate(request, move) {
   if (existing) Object.assign(existing, next);
   else stats.candidates.push(next);
   return true;
-}
-
-function emitRapfiProgress(request) {
-  const stats = request.stats;
-  request.pendingProgress = {
-    type: "progress", requestId: request.requestId, generation: request.generation, variant: activeVariant,
-    depth: stats.depth || 0, selDepth: stats.selDepth || 0, nodes: reportedNodes(request), speed: requestSpeed(request),
-    score: stats.primaryScore, winRate: stats.primaryWinRate,
-    candidates: searchedCandidates(stats, request.nBest).map((candidate) => ({ ...candidate })),
-  };
-  flushRapfiProgress(request);
-}
-
-function flushRapfiProgress(request) {
-  const now = performance.now();
-  const interval = request.continuous ? LIVE_PROGRESS_INTERVAL_MS : 100;
-  const delay = interval - (now - request.lastProgressAt);
-  if (delay > 0) {
-    // Native and pthread builds can deliver the rest of a PV inside the window.
-    // Flush it even when they do not print another line for a while.
-    if (!request.progressTimer) request.progressTimer = setTimeout(() => {
-      request.progressTimer = null;
-      if (active === request && !request.finished) flushRapfiProgress(request);
-    }, Math.max(1, delay));
-    return;
-  }
-  if (request.progressTimer) { clearTimeout(request.progressTimer); request.progressTimer = null; }
-  request.lastProgressAt = now;
-  postAnalysisFrame(request.pendingProgress, request);
-  request.pendingProgress = null;
 }
 
 function parseOutput(line) {
@@ -661,34 +649,6 @@ function parseOutput(line) {
     if (request.startupTimer) { clearTimeout(request.startupTimer); request.startupTimer = null; }
     if (!request.stopRequested) markSearchStart(request);
   }
-  const searchStats = activeVariant === "native" && nativeAnalysisUpdates && text.match(/^INFO SEARCH_STATS (\d+) (\d+)$/);
-  if (searchStats) {
-    const nodes = Number(searchStats[1]);
-    const elapsed = Number(searchStats[2]);
-    if (elapsed <= 0) return;
-    const stats = request.stats;
-    const samples = request.rapfiSpeedSamples;
-    if (samples) {
-      const last = samples[samples.length - 1];
-      if (elapsed <= last.elapsed || nodes < last.nodes) return;
-      samples.push({ nodes, elapsed });
-      // Use the closest sample at least one second earlier on the engine clock.
-      while (samples.length > 1 && elapsed - samples[1].elapsed >= RAPFI_SPEED_WINDOW_MS) samples.shift();
-      const base = samples[0];
-      if (elapsed - base.elapsed >= RAPFI_SPEED_WINDOW_MS) {
-        stats.recentSpeed = Math.round((nodes - base.nodes) * 1000 / (elapsed - base.elapsed));
-      }
-    } else {
-      if (nodes <= stats.totalNodes) return;
-      stats.speed = Math.round(nodes * 1000 / elapsed);
-    }
-    stats.totalNodes = Math.max(stats.totalNodes, nodes);
-    postAnalysisFrame({
-      type: "progress", requestId: request.requestId, generation: request.generation, variant: activeVariant,
-      nodes: reportedNodes(request), speed: requestSpeed(request),
-    }, request);
-    return;
-  }
   // NORMAL mode can end with Speed/Depth/Eval/Node/Time, without Bestline.
   // The in-search Speed/Visit/Time message is not terminal.
   const searchEnded = /^MESSAGE\s+Speed\s+.+\|\s*Depth\s+\d+-\d+\s*\|\s*Eval\s+.+\|\s*Node\s+.+\|\s*Time\s+/i.test(text);
@@ -708,9 +668,6 @@ function parseOutput(line) {
   if (text.startsWith("INFO ")) {
     const parsed = parseInfo(text);
     const pvIndex = text.match(/^INFO\s+PV\s+(\d+)$/i);
-    const pvDone = /^INFO\s+PV\s+DONE$/i.test(text);
-    if (pvDone && !request.rapfiPvOpen) return;
-    if (pvIndex) request.rapfiPvOpen = true;
     const inlinePv = /^INFO\s+PV\b/i.test(text) ? null : text.match(/(?:^|\s)PV\s+(.+)$/i);
     const bestlineMatch = text.match(/^INFO\s+BESTLINE\s+(.+)$/i);
     const bestline = bestlineMatch ? bestlineMatch[1] : inlinePv && inlinePv[1];
@@ -725,7 +682,7 @@ function parseOutput(line) {
     const totalTime = text.match(/^INFO\s+TOTALTIME\s+(\d+)$/i);
     if (totalTime) active.stats.totalTimeMs = Number(totalTime[1]);
     const totalNodes = text.match(/^INFO\s+TOTALNODES\s+(\d+)$/i);
-    if (totalNodes) { active.stats.totalNodes = Math.max(active.stats.totalNodes, Number(totalNodes[1])); active.stats.totalNodesSeen = true; }
+    if (totalNodes) { active.stats.totalNodes = Number(totalNodes[1]); active.stats.totalNodesSeen = true; }
     // stats.score/winRate follow the current PV candidate; primary* remains the
     // PV0 root evaluation shown in the panel and recorded in the final result.
     if (parsed.score !== undefined || /^INFO\s+EVAL\s+[+-]?M\d+$/i.test(text)) {
@@ -744,11 +701,12 @@ function parseOutput(line) {
         active.stats.primaryBestline = active.stats.bestline;
         active.stats.primaryScore = active.stats.score;
         active.stats.primaryWinRate = active.stats.winRate;
-        if (rapfiResumePosition) rapfiResumePosition.depth = active.stats.depth || 0;
       }
     }
-    if (bestline || pvDone) request.rapfiPvOpen = false;
-    if (!request.rapfiPvOpen) emitRapfiProgress(request);
+    if (performance.now() - (active.lastProgressAt || 0) >= 100) {
+      active.lastProgressAt = performance.now();
+      postAnalysisFrame({ type: "progress", requestId: request.requestId, generation: request.generation, variant: activeVariant, depth: active.stats.depth || 0, selDepth: active.stats.selDepth || 0, nodes: reportedNodes(active), speed: requestSpeed(active), score: active.stats.primaryScore, winRate: active.stats.primaryWinRate, candidates: searchedCandidates(active.stats, active.nBest) }, request);
+    }
     // A high win rate is an estimate. Even +M is followed by the engine's
     // configured verification iterations; let it declare completion. Deadline
     // and manual-stop watchdogs still handle an engine that fails to finish.
@@ -760,7 +718,10 @@ function parseOutput(line) {
   if (!Number.isInteger(col) || !Number.isInteger(y) || col < 0 || y < 0 || col >= request.size || y >= request.size) return;
   const move = { row: request.size - 1 - y, col };
   request.bestMove = move;
-  if (request.continuous) emitRapfiProgress(request);
+  if (request.continuous && performance.now() - (request.lastProgressAt || 0) >= 100) {
+    request.lastProgressAt = performance.now();
+    postAnalysisFrame({ type: "progress", requestId: request.requestId, generation: request.generation, variant: activeVariant, depth: request.stats.depth || 0, selDepth: request.stats.selDepth || 0, nodes: reportedNodes(request), score: request.stats.primaryScore, winRate: request.stats.primaryWinRate, candidates: searchedCandidates(request.stats, request.nBest) }, request);
+  }
   // Real search completion has a final summary or an explicit BESTMOVE.
   // Opening book and immediate wins can end before spending any search time.
   const trivialFinal = !request.stats.depth && !request.stats.nodes
@@ -880,18 +841,17 @@ function updateKataSpeed(request) {
   }
 }
 
-/** 整行候选解析完成后汇报，也合并分行传输的后续候选。 */
+/** 发一次 progress（带 100ms 节流）。整行候选解析完后调用（见 parseKataOutput）。 */
 function emitKataProgress(request) {
   updateKataSpeed(request);
   const sinceLast = performance.now() - (request.lastProgressAt || 0);
-  const interval = request.continuous ? LIVE_PROGRESS_INTERVAL_MS : 100;
-  if (sinceLast < interval) {
+  if (sinceLast < 100) {
     // One-record-per-line engines may send the rest of a frame during this window.
     // Publish a trailing update so Top-N does not stay stuck at the first candidate.
     if (!request.progressTimer) request.progressTimer = setTimeout(() => {
       request.progressTimer = null;
       if (active === request && !request.finished) emitKataProgress(request);
-    }, Math.max(1, interval - sinceLast));
+    }, Math.max(1, 100 - sinceLast));
     return;
   }
   if (request.progressTimer) { clearTimeout(request.progressTimer); request.progressTimer = null; }
@@ -950,17 +910,6 @@ function parseKataOutput(line) {
   // 旧写法把空行也计入会以两倍速度关窗口，窗口提前关闭时旧收尾行会被误认成本轮
   // 终局行（正是「点一手没反应」的镜像错误）。
   if (!text) return;
-  // On resume, a bare '=' can still be the preceding stop reply. Open the
-  // output window only when the tagged analyze command has been acknowledged.
-  if (active && active.kataResumeAck && !kataSeenRoundAck) {
-    const id = active.kataResumeAck;
-    if (text === `=${id}`) kataSeenRoundAck = true;
-    else if (text === `?${id}` || text.startsWith(`?${id} `)) {
-      kataLiveKey = null;
-      runKata(active);
-    }
-    return;
-  }
   // setup 应答（裸 "="）/ GTP 拒绝（"?"）：关一格「待收输出窗口」。这两类必须在
   // `!active` 之前处理——stop 之后没有新轮、active 为空时它们照样会到达，漏计
   // 会让窗口关不掉（旧布尔标志就是这样被永久污染的）。
@@ -1001,9 +950,6 @@ function parseKataOutput(line) {
     if (!kataSeenRoundAck) {
       if (performance.now() - kataRoundCommandsAt < 2000) return;
       kataSeenRoundAck = true;
-    }
-    if (kataSetupAcks === 0 && active.kataPositionKey && /^info move\b/i.test(text)) {
-      kataLiveKey = active.kataPositionKey;
     }
     kataSetupAcks = 0;
     touchKataSilence();
@@ -1195,14 +1141,12 @@ function decodeBookResponse(response) {
 function ensureBook(kind) {
   if (!bookPromise[kind]) {
     const candidates = BOOK_FILES[kind];
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 3000);
     // Same-origin static asset; a literal relative path resolves against this
     // worker script's own URL — no dynamic input reaches fetch.
     // 依次尝试候选文件名：dev/网页用 .gz，APK 内 Capacitor 已解压成 .json。
     const attempt = (index) => {
-      if (index >= candidates.length || controller.signal.aborted) return Promise.resolve(null);
-      return fetch(candidates[index], { signal: controller.signal })
+      if (index >= candidates.length) return Promise.resolve(null);
+      return fetch(candidates[index])
         .then((response) => (response.ok ? decodeBookResponse(response) : null))
         .then((data) => {
           if (data && data.positions && (data.version === 2 || data.version === 3)) return data;
@@ -1211,11 +1155,7 @@ function ensureBook(kind) {
         .catch(() => attempt(index + 1));
     };
     bookPromise[kind] = attempt(0)
-      .then((data) => { if (data) bookData[kind] = data; })
-      .finally(() => {
-        clearTimeout(timeout);
-        bookPromise[kind] = null;
-      });
+      .then((data) => { if (data) bookData[kind] = data; });
   }
   return bookPromise[kind];
 }
@@ -1354,18 +1294,6 @@ function run(request) {
     continuousNodesKey = continuousNodesRequestKey;
     continuousNodesBase = 0;
   }
-  const source = analysisEngineSource(activeVariant);
-  const previousRapfiPosition = rapfiResumePosition;
-  rapfiResumePosition = !isKataFamily() && request.analysisContextKey
-    ? { key: request.analysisContextKey, depth: 0 } : null;
-  const checkpoint = request.checkpoint;
-  const saved = request.analysisContextKey && checkpoint && checkpoint.contextKey === request.analysisContextKey ? checkpoint : null;
-  const savedSource = saved && saved.source;
-  const sameEngine = savedSource && savedSource.variant === source.variant
-    && savedSource.flavor === source.flavor && savedSource.version === source.version;
-  if (!isKataFamily() && sameEngine && Number.isSafeInteger(saved.nodes) && saved.nodes > 0) {
-    request.nodesBase = Math.max(request.nodesBase, saved.nodes);
-  }
   // Native and pthread can receive YXSTOP during search. Synchronous WASM
   // needs an owner that can terminate the worker while the search is running.
   request.unlimited = request.persistentRapfi || request.unlimited === true || Number(request.timeMs) === 0;
@@ -1391,15 +1319,12 @@ function run(request) {
     : request.started + budgetMs;
   request.pendingBudgetMs = deferDeadline ? budgetMs : 0;
   request.stats = { depth: 0, selDepth: 0, nodes: 0, totalNodes: 0, speed: 0, pvIndex: 0, bestline: [], primaryBestline: [], candidates: [] };
-  request.rapfiSpeedSamples = activeVariant === "native" && nativeAnalysisUpdates && request.persistentRapfi
-    ? [{ nodes: 0, elapsed: 0 }] : null;
   request.finishOnBareMove = request.finishOnBareMove === true;
   request.acceptBareFinal = request.finishOnBareMove || request.continuous;
   // Older callers may send stopOnProvenWin; only a terminal engine response
   // ends a search early now, never an intermediate evaluation.
   request.bestlineSummarySeen = false;
-  request.rapfiPvOpen = false;
-  request.lastProgressAt = -Infinity;
+  request.lastProgressAt = 0;
   scheduleStop(request);
   // KataGo 走 GTP 分支：stats/deadline/scheduleStop 等簿记已就绪，直接发 GTP 命令。
   if (isKataFamily()) { runKata(request); return; }
@@ -1479,16 +1404,7 @@ function run(request) {
   // START preserves protocol options. Restore Rapfi's default iterative depth
   // when the user clears a minimum, including on the shared native process.
   const depthMin = Math.round(Number(request.depthMin) || 0);
-  const configuredStart = depthMin > 0 && depthMin < request.maxDepth ? depthMin : 2;
-  const savedDepth = sameEngine && Number.isSafeInteger(saved.depth) && saved.depth > 0 ? saved.depth : 0;
-  // A saved result alone does not prove this engine still holds the search
-  // table. A cold engine would spend its entire first iteration at that depth.
-  const canResume = savedDepth && previousRapfiPosition?.key === request.analysisContextKey
-    && previousRapfiPosition.depth >= savedDepth;
-  const startDepth = canResume ? Math.min(request.maxDepth, Math.max(configuredStart, savedDepth + 1)) : configuredStart;
-  const engineChecksResume = activeVariant === "native" && nativeAnalysisUpdates;
-  send(`INFO START_DEPTH ${engineChecksResume ? configuredStart : startDepth}`);
-  if (engineChecksResume) send(`INFO RESUME_DEPTH ${request.continuous && savedDepth ? savedDepth + 1 : 0}`);
+  send(`INFO START_DEPTH ${depthMin > 0 && depthMin < request.maxDepth ? depthMin : 2}`);
   send(`INFO SHOW_DETAIL 2`);
   send(rapfiBoardCommand(request.moves, request.size, request.player));
   if (!deferDeadline) reportRapfiSearchStart(request);
@@ -1603,21 +1519,22 @@ function runKata(request) {
     finish(request, null, request.stats);
     return;
   }
-  const liveKey = activeVariant === "kata" && request.continuous && request.analysisContextKey
-    ? continuousKey(request) : null;
-  request.kataPositionKey = liveKey;
-  if (liveKey && kataLiveKey === liveKey) {
-    // Reissuing any board command or maxTime would clear the native search tree.
-    request.kataResumeAck = ++kataResumeSequence;
-    kataSetupAcks = 0;
-    kataSeenRoundAck = false;
-    markSearchStart(request);
-    send(`${request.kataResumeAck} kata-analyze 10`);
-    armKataSilence(request, true);
-    return;
+  // **恒全量重摆（2026-10-01 回退定案）**：09-27 曾因「引擎盘面 = 上次发的局面」
+  // 守不住而改成恒重摆；10-01 我一度恢复增量同步，但真机实测：
+  //   · 收益几乎为零——恒重摆 6 步累计 19/38/65/87/107/124，增量 16/34/51/74/102/119，
+  //     曲线几乎重合（clear_board/play 不清 nnCacheTable，重摆只花几毫秒；真正重开
+  //     搜索的是 kata-analyze 命令本身）；
+  //   · **引入回归**：增量路径下每轮的 `=` 应答条数变了，而 `kataSetupAcks` 窗口是按
+  //     「全量重摆 = 3 条 setup」算的 → 窗口计数错位 → **引擎吐的 info 帧被当成旧收尾行
+  //     全部吞掉**（真机实证：82 帧 info、0 条 app:progress，面板只剩「思考中」）。
+  // 结论：增量同步既无收益又有回归风险，恒全量重摆是正确选择（<200ms 开销换盘面绝对可信）。
+  const canIncrement = false;
+  if (!canIncrement) {
+    send(`boardsize ${request.size}`);
+    send("clear_board");
+    send(`kata-set-rule basicrule ${kataRuleName(request.rule)}`);
+    kataLiveDirty = false;             // 全量重摆后引擎盘面 = 本局面，基准恢复可信
   }
-  kataLiveKey = null;
-  request.kataResumeAck = undefined;
   const plan = kataPositionPlan(request.moves, request.player);
   if (plan.mode === "unsupported") {
     if (activeVariant === "ikatago") {
@@ -1629,15 +1546,15 @@ function runKata(request) {
     finish(request, null, request.stats);
     return;
   }
-  send(`boardsize ${request.size}`);
-  send("clear_board");
-  send(`kata-set-rule basicrule ${kataRuleName(request.rule)}`);
-  for (const point of plan.order) send(`play ${point.player} ${gtpVertex(point.row, point.col, request.size)}`);
+  const newPoints = canIncrement ? plan.order.slice(kataLive.moves.length) : plan.order;
+  for (const point of newPoints) {
+    send(`play ${point.player} ${gtpVertex(point.row, point.col, request.size)}`);
+  }
   // **待收输出窗口**（见 kataSetupAcks 的注释）：本轮会收到的「非本轮 info」输出
   // 条数 = 打断旧搜索留下的 1 条旧收尾行（若有）+ 每条 setup 命令各一个 `=` 应答
   // + 搜索命令自己的前导 `=`（gtp.cpp 在 analyze/genmove_analyze 开搜前先打一个
   // 裸 "="，真机日志可见）。
-  const setupCount = 3 + plan.order.length + 1 + 1;   // +1 maxTime，+1 搜索前导 =
+  const setupCount = (canIncrement ? 0 : 3) + newPoints.length + 1 + 1;   // +1 maxTime，+1 搜索前导 =
   kataSetupAcks = (request.pendingInterruptTail === true ? 1 : 0) + setupCount;
   kataRoundCommandsAt = performance.now();   // 旧搜索残行丢弃判定的兜底时钟（见 parseKataOutput）
   kataSeenRoundAck = false;                  // 首个裸 "=" 前的 info 一律是旧残行（见 parseKataOutput）
@@ -1677,8 +1594,14 @@ function runKata(request) {
     armKataSilence(request, true);
   } else {
     send("kata-genmove_analyze");
+    kataLiveDirty = true;              // 本轮结束/被打断时引擎会落下自己那一步
     armKataSilence(request, true);     // 不限时轮也挂（进程僵死时用快照收尾）
   }
+  // 记录引擎当前局面（增量同步的基准；落子轮的脏标记在收尾时生效）
+  kataLive.active = true;
+  kataLive.size = request.size;
+  kataLive.rule = kataRuleName(request.rule);
+  kataLive.moves = request.moves.map((point) => ({ row: point.row, col: point.col, player: point.player }));
 }
 
 function startVariant(variant) {
@@ -1761,17 +1684,16 @@ function resolveNativeReady(payload) {
   pendingNative = null;
   nativeReady = true;
   nativeVersion = payload && payload.version ? payload.version : null;
-  nativeAnalysisUpdates = Boolean(payload && payload.rapfiAnalysisUpdates === true);
   const bounded = (value, max) => Number.isFinite(value) && value > 0 ? Math.max(1, Math.min(max, Math.floor(value))) : null;
   nativeCores = bounded(payload && payload.cores, 256);
   nativeBigCores = bounded(payload && payload.bigCores, nativeCores || 256);
   nativeAbi = payload && typeof payload.abi === "string" ? payload.abi : null;
   nativeDesktop = Boolean(payload && payload.desktop === true);
+  nativeAutoThreads = bounded(payload && payload.rapfiAutoThreads, nativeCores || 256);
   nativeAutoHashMb = bounded(payload && payload.rapfiAutoHashMb, 2048);
   nativeMemoryLimitMb = bounded(payload && payload.memoryLimitMb, 2048);
   if (nativeMemoryLimitMb !== null) nativeMemoryLimitMb = Math.max(64, nativeMemoryLimitMb);
   rapfiPendingStartAcks = 0;
-  rapfiResumePosition = null;
   resolve({
     // 与 wasm 实例同一形状：只用到 sendCommand。
     sendCommand: (command, request = active) => {
@@ -1795,9 +1717,9 @@ function rejectNativeReady(reason, loadId) {
  *  标定值由主线程桥统一持有：桥带回已存值就跳过标定（多 worker 共用单例进程，
  *  各自标定会互相污染），自己标定则回报给桥缓存+持久化。
  *  全程发 engine-loading 进度（App 画进度条），100% 即就绪。 */
-function postKataLoading(percent, label, failed = false, message) {
+function postKataLoading(percent, label, failed = false) {
   if (percent >= 100) clearKataSlowHint();      // 就绪：慢速提示撤掉
-  post({ type: "engine-loading", engine: "kata", percent, label, done: percent >= 100, failed, ...(message ? { message } : {}) });
+  post({ type: "engine-loading", engine: "kata", percent, label, done: percent >= 100, failed });
 }
 const KATA_PHASE_LABEL = {
   prepare: "准备引擎文件",
@@ -1890,8 +1812,7 @@ function resolveKataReady(payload) {
     // 与 wasm 实例同一形状：只用到 sendCommand。
     sendCommand: (command, request = active) => {
       if (!kataReady) { diag("sendCommand DROPPED (not ready): " + command); return; }
-      const reuseKataTree = Boolean(request && request.kataResumeAck && command === `${request.kataResumeAck} kata-analyze 10`);
-      post({ type: "kata-command", line: command, ...commandIdentity(request), ...(reuseKataTree ? { reuseKataTree } : {}) });
+      post({ type: "kata-command", line: command, ...commandIdentity(request) });
     },
   });
 }
@@ -2315,7 +2236,7 @@ function failKataVariant(token, reason) {
   }
   kataBlocked = true;
   loading = false;
-  postKataLoading(100, "KataGo 未能启动", true, reason);
+  postKataLoading(100, "KataGo 未能启动", true);
   post({ type: "log", message: `KataGo 启动失败（尝试 ${kataAttempts} 次），暂时改用 Rapfi 引擎（${reason}）。可在引擎选择里切回旗舰重试` });
   // Use the normal loading gate/token for the fallback too. Otherwise a newer
   // analyze can start a second native load and overwrite the first waiter.
@@ -2437,7 +2358,6 @@ self.onmessage = (event) => {
     // （真机实测的幽灵进程问题，见变量声明处的注释）。
     kataStopIntended = true;
     kataReady = false;
-    kataLiveKey = null;
     clearKataSilence();
     clearKataSlowHint();
     kataSetupAcks = 0;
@@ -2452,13 +2372,6 @@ self.onmessage = (event) => {
     if (pendingKata) rejectKataReady("旗舰引擎已按切换指令停止");
     return;
   }
-  if (message.type === "kata-resume-rejected") {
-    if (activeVariant === "kata" && matchesActiveCommand(message) && active.kataResumeAck) {
-      kataLiveKey = null;
-      runKata(active);
-    }
-    return;
-  }
   if (message.type === "kata-write-failed") {
     if (activeVariant !== "kata" || !matchesActiveCommand(message)) return;
     // GTP 命令写入失败（Java 侧「引擎未运行」）。**不等于进程死了**，也不该按
@@ -2469,7 +2382,6 @@ self.onmessage = (event) => {
     // 全量同步），并请求主线程**重新确认/拉起进程**——start() 对活进程是早退
     // 复用（spawned=false），所以进程还活着时这条链是零成本的；真死了才会 spawn。
     kataReady = false;
-    kataLiveKey = null;
     clearKataSilence();
     kataSetupAcks = 0;
     if (isKataFamily()) engine = null;
@@ -2517,7 +2429,6 @@ self.onmessage = (event) => {
   if (message.type === "kata-exit") {
     if (activeVariant !== "kata" && !pendingKata) return;
     kataReady = false;
-    kataLiveKey = null;
     clearKataSilence();
     kataSetupAcks = 0;
     if (kataCalib) finishKataCalib(true);    // 标定中进程死了：立刻收尾，别干等 15s
@@ -2526,11 +2437,11 @@ self.onmessage = (event) => {
     if (message.intentional) return;         // 计划内退出（quit/stop）：静默
     if (pendingKata) {
       // 启动阶段就崩了：立刻走失败链，比干等完整启动超时快
-      rejectKataReady(message.reason || `KataGo 进程在启动时退出（code ${message.code}）`);
+      rejectKataReady(`KataGo 进程在启动时退出（code ${message.code}）`);
       return;
     }
     if (active) { clearRequestTimers(active); active.finished = true; active = null; }
-    if (hadEngine) post({ type: "error", message: message.reason || `KataGo 引擎进程已退出（code ${message.code}）` });
+    if (hadEngine) post({ type: "error", message: `KataGo 引擎进程已退出（code ${message.code}）` });
     drain();
     return;
   }
@@ -2587,7 +2498,10 @@ self.onmessage = (event) => {
       //  · 持续分析（kata-analyze）：只停止搜索，没有收尾行、不落子。
       if (isKataFamily()) {
         clearKataSilence();
-        if (!request.continuous) kataSetupAcks = Math.max(kataSetupAcks, 1);
+        if (!request.continuous) {
+          kataSetupAcks = Math.max(kataSetupAcks, 1);
+          kataLiveDirty = true;
+        }
       }
       post({ type: "stopped", requestId: request.requestId, generation: request.generation });
       drain();
@@ -2656,8 +2570,9 @@ self.onmessage = (event) => {
       // 紧——白2/黑3 开局摆子偶发 miss 回落引擎摆簿外线，整局打点簿失效且
       // 门禁 S3c 偶发假挂（2026-09-10 实测交替 hit/miss）。本地资源 fetch 恒
       // <1s，3s 只在真正异常时兜底。
+      const bookReady = Promise.race([ensureBook(bookKind), new Promise((resolve) => setTimeout(resolve, 3000))]);
       pendingBookRequests.add(bookRequest);
-      ensureBook(bookKind).then(() => {
+      bookReady.then(() => {
         pendingBookRequests.delete(bookRequest);
         if (bookRequest.finished) return;
         if (bookAnswer(bookRequest)) return;
@@ -2692,6 +2607,7 @@ self.onmessage = (event) => {
     // 只是停止搜索。据此把「欠一条旧尾巴」记在新请求上、并在落子轮后标脏基准。
     if (!old.continuous) {
       message.pendingInterruptTail = true;
+      kataLiveDirty = true;
     }
     // native rapfi：主动发 YXSTOP 中止旧搜索——引擎对「排队中的新命令」处理时机
     // 取决于它自己的输入轮询，靠新命令被动打断可能仍要等旧搜索跑完；显式 stop
