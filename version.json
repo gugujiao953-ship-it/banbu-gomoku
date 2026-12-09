@@ -1,0 +1,13 @@
+{
+  "version": "1.2.2.2",
+  "tag": "v1.2.2.2",
+  "publishedAt": "2026-12-09T16:38:19Z",
+  "url": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/tag/v1.2.2.2",
+  "apk": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.2.2/banbu-gomoku-1.2.2.2-android-release.apk",
+  "sha256": "20A7458DF5A6FE33D921BB1DA8AE28A2A76A37DC7ACCA8FFE4AE78D701C94992",
+  "mirrors": {
+    "accel": "https://banbuwzq.site/wzq/releases/1.2.2.2/banbu-gomoku-1.2.2.2-android-release.apk",
+    "lanzou": "https://wwbwc.lanzouq.com/iPGlk4j5na0h",
+    "lanzouCode": "440u"
+  }
+}
