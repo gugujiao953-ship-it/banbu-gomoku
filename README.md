@@ -26,7 +26,7 @@
 | 方式 | 入口 | 说明 |
 | --- | --- | --- |
 | **网页版（含 iOS）** | **[打开网页版](https://gugujiao953-ship-it.github.io/banbu-gomoku/app/)** | 手机 / 桌面浏览器直接用，可加到主屏当离线应用 |
-| Android APK | **[最新版本 Releases](https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/latest)** | 每个版本都带 `.sha256` 校验文件；v1.2.0 = 90.4MB |
+| Android APK | **[最新版本 Releases](https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/latest)** | 每个版本都带 `.sha256` 校验文件；v1.2.2.2 = 95.84 MiB |
 | 蓝奏云 | [下载链接](https://wwbwc.lanzouq.com/iPGlk4j5na0h) | 密码 `440u` |
 | 项目主页 | [gugujiao953-ship-it.github.io/banbu-gomoku](https://gugujiao953-ship-it.github.io/banbu-gomoku/) | 功能说明、更新亮点与宣传页 |
 
