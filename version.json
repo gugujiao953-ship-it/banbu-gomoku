@@ -1,13 +1,31 @@
 {
-  "version": "1.2.2.2",
-  "tag": "v1.2.2.2",
-  "publishedAt": "2026-12-09T16:38:19Z",
-  "url": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/tag/v1.2.2.2",
-  "apk": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.2.2/banbu-gomoku-1.2.2.2-android-release.apk",
-  "sha256": "20A7458DF5A6FE33D921BB1DA8AE28A2A76A37DC7ACCA8FFE4AE78D701C94992",
+  "notes": [
+    "首页重新布局　首页直达在线对弈、房间对战和打谱，下方保留本地对弈、工具和使用手册。",
+    "打谱、读谱、做题一键切换　顶部显示谱名和保存状态，底栏切换模式。合并编辑工具，注释可常驻、直接改写。",
+    "快捷中心就地展开　点左上角换主题、棋盘和棋子，导入和导出也能直接选类型。全屏时可拖动悬浮按钮。",
+    "棋谱库重新排版　集中查看最近打开的棋谱、导入记录和草稿，选谱后可直接导出或分享。",
+    "导入与识图合并　从文件、图片或坐标开始导入。改进拍照识谱和安卓从其他应用接收棋谱、图片的处理。",
+    "大谱与分支保护　改进大型 LIB、DP 和多分支 SGF 的加载与恢复，补强注释、预置子和导出范围检查。",
+    "棋局可以分享成动图　从第一手回放到最后一手，没有指定主线时选最长分支。也可分享棋谱、图片和坐标。",
+    "外观工坊　从「对弈 → 工具」、设置或快捷中心进入外观工坊。棋盘和棋子可一起预览，支持免费随机、撤销和重做。棋盘可导入图片当底纹，调整配色、纹理、网格、星位和边框。新建或覆盖每次 500 棋魂，改名和切换免费。",
+    "对弈大厅重新布局　个人信息移到上方，房间可发链接邀请好友。开启落子确认后，在同一点再点一次即可落子。",
+    "在线对局可聊天、提和　支持文字、表情、互动和屏蔽聊天。悔棋、提和与再战请求可收起，比赛可查看报名和签到名单。",
+    "复盘直达关键手　从整盘概览跳到失误手，对照实战与推荐变化，结合盘面标记查看讲解，支持回看复盘记录。",
+    "分析可接着算　Rapfi 默认自动配置线程。返回局面可续算，改善胜率精度和候选点刷新，修复切换引擎后旧结果残留。",
+    "开局与模型　调整五手两打的换色和打点选择，优先考虑平衡候选。安卓可通过分享导入智子 B24 模型包。",
+    "做题记录更好找　VCF 挑战可筛选胜局、错题并重做。优化全屏结算、每日一题通关弹窗和在线排行榜翻页。",
+    "横竖屏与桌面适配　平板横屏可左侧走棋、右侧看分支和注释。改善小屏弹窗、底栏遮挡与桌面版棋谱显示。",
+    "更新提醒按天管理　有新版时可选「今天不再提醒」，次日恢复。可在「关于」查看历史版本的更新内容。"
+  ],
+  "version": "1.2.3",
+  "tag": "v1.2.3",
+  "publishedAt": "2026-12-18T00:00:00Z",
+  "url": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/tag/v1.2.3",
+  "apk": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.3/banbu-gomoku-1.2.3-android-release.apk",
+  "sha256": "1726E9F8E0BCFE961986E504C9BC0DCB6DA51E8440CF12E931F0EAA72DE3C483",
   "mirrors": {
-    "accel": "https://banbuwzq.site/wzq/releases/1.2.2.2/banbu-gomoku-1.2.2.2-android-release.apk",
-    "lanzou": "https://wwbwc.lanzouq.com/iPGlk4j5na0h",
-    "lanzouCode": "440u"
+    "lanzou": "https://wwbwc.lanzouq.com/i3h9i4k3qeng",
+    "lanzouCode": "bdh2",
+    "accel": "https://gh-proxy.com/https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.3/banbu-gomoku-1.2.3-android-release.apk"
   }
 }
