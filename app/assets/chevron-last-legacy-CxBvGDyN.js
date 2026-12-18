@@ -1,0 +1,1 @@
+(function(){System.register([`./createLucideIcon-legacy-CjNz7us6.js`],function(e,t){var n,r,i;return{setters:[function(e){n=e.t;}],execute:function(){r=[[`path`,{d:`m17 18-6-6 6-6`,key:`1yerx2`}],[`path`,{d:`M7 6v12`,key:`1p53r6`}]],e(`n`,n(`chevron-first`,r)),i=[[`path`,{d:`m7 18 6-6-6-6`,key:`lwmzdw`}],[`path`,{d:`M17 6v12`,key:`1o0aio`}]],e(`t`,n(`chevron-last`,i));}};});})();

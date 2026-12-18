@@ -1,0 +1,73 @@
+<svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <linearGradient id="paper" x2=".18" y2="1"><stop stop-color="#ecc57d"/><stop offset=".22" stop-color="#ffe2a0"/><stop offset=".6" stop-color="#f4d18b"/><stop offset="1" stop-color="#dfb576"/></linearGradient>
+ <linearGradient id="wash" x2=".1" y2="1"><stop stop-color="#231d13"/><stop offset=".36" stop-color="#393024" stop-opacity=".67"/><stop offset=".79" stop-color="#423519" stop-opacity=".17"/><stop offset="1" stop-color="#775428" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sun" x2=".23" y2="1"><stop stop-color="#a5210e"/><stop offset=".78" stop-color="#dc3a13"/><stop offset="1" stop-color="#c5380f" stop-opacity=".68"/></linearGradient>
+ <g id="ridge" opacity=".82">
+  <path fill="url(#wash)" d="M0 209l16-83 8-13 6-32 7-9 9-40 6 3 7-25L69 1l8 7 3 19 6 8 5 54 6 3 5-28 4-1 9-23 9 22 6 37 12 19 6 39 8-8 20 59Z"/>
+  <path opacity=".34" fill="url(#wash)" d="M62 10 39 124l8-10-4 56 24-88-2-27 4 8 4-49-11 54-4 6ZM77 19l14 139 7-34-6 65-16-72 4-45-5 6ZM39 79l-18 88 8-13 4-27 5-2 7-45ZM112 51l-9 55 8-27-3 54 8-42 8 32-5-45Z"/>
+  <path opacity=".35" stroke="#372b18" fill="none" d="M68 8 52 82l3 4-9 42M60 16l-8 41-5 4-9 45M79 33l7 48-2 6 5 37M104 78l-3 55m9-61 2 20"/>
+ </g>
+ <path id="spray" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" d="M0 0l-21-5M0 0l-21-11M0 0l-19-15M0 0l-14-17M0 0l-13-23M0 0l-6-18M0 0l-4-23M0 0l1-26M0 0l5-19M0 0l8-24M0 0l10-15M0 0l16-18M0 0l16-12M0 0l20-11M0 0l20-5M0 0l16 1"/>
+ <g id="tuft">
+  <use xlink:href="#spray" transform="rotate(13)"/>
+  <use xlink:href="#spray" transform="translate(3 -3) rotate(-36) scale(.8)"/>
+  <use xlink:href="#spray" transform="translate(-3 -1) rotate(31) scale(.76)"/>
+  <path fill="currentColor" d="M-13-7l7 2-9-10 12 7-1-10 3 9 6-12-2 14 12-8-9 10 7 1-14 5Z"/>
+ </g>
+ <g id="crown">
+  <path stroke="currentColor" stroke-width="3" fill="none" d="M-44 3Q-2 19 41 1M-16 12l-9-25M7 9l5-26M19 8l8-13"/>
+  <use xlink:href="#tuft" transform="translate(-42 5) rotate(-22) scale(.9)"/>
+  <use xlink:href="#tuft" transform="translate(-27 -8) rotate(-15)"/>
+  <use xlink:href="#tuft" transform="translate(-14 8) rotate(-6)"/>
+  <use xlink:href="#tuft" transform="translate(4 -13) rotate(8) scale(1.13)"/>
+  <use xlink:href="#tuft" transform="translate(12 5) rotate(6)"/>
+  <use xlink:href="#tuft" transform="translate(30 -3) rotate(23) scale(.94)"/>
+  <use xlink:href="#tuft" transform="translate(48 2) rotate(42) scale(.64)"/>
+ </g>
+ <g id="pine" color="#21190f">
+  <path fill="currentColor" d="M-9 350Q24 302 30 230L25 211Q45 167 87 137L60 85 64 70 42 24 63 41 58 2 79 70 112 114 184 70 246 54 316 66 398 48 334 74 375 92 288 70 301 68 245 66 188 83 132 125 146 122 180 140 231 142 272 111 237 149 185 150 220 182 245 188 211 186 149 145 114 148 82 173 75 192 78 178 51 215 49 234 47 221 39 250 23 291 4 363Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M50 201l-9 47-15 22M47 191l40-47M134 126l49-36 43-22m-121 63L69 80 57 42M181 78l35-48 39-17M214 33l-34 1-21-22M271 63l24-23M345 69l27 22 63 16 40-9M217 182l15 31M163 145l37 50 37 21M226 148l70 4 40 27"/>
+  <path stroke="#cb9c5d" fill="none" stroke-width="2.6" opacity=".7" d="M9 312l19-58 6-30 17-27M48 188l28-31 34-21M64 179l27-27M94 126 71 88M122 120l34-23m35-22 22-9M285 65l34 5"/>
+  <use xlink:href="#crown" transform="translate(49 45) rotate(18)"/>
+  <use xlink:href="#crown" transform="translate(101 54) rotate(-11) scale(.93)"/>
+  <use xlink:href="#crown" transform="translate(167 34) scale(1.25)"/>
+  <use xlink:href="#crown" transform="translate(230 21)"/>
+  <use xlink:href="#crown" transform="translate(291 51) scale(.93)"/>
+  <use xlink:href="#crown" transform="translate(377 57) rotate(12) scale(1.13)"/>
+  <use xlink:href="#crown" transform="translate(431 94) rotate(20) scale(.78)"/>
+  <use xlink:href="#crown" transform="translate(496 110) rotate(17) scale(.56)"/>
+  <use xlink:href="#crown" transform="translate(112 140) rotate(-22) scale(.77)"/>
+  <use xlink:href="#crown" transform="translate(187 174) rotate(23) scale(.7)"/>
+  <use xlink:href="#crown" transform="translate(260 150) scale(.59)"/>
+  <use xlink:href="#crown" transform="translate(306 158) rotate(20) scale(.47)"/>
+  <use xlink:href="#crown" transform="translate(240 213) rotate(30) scale(.5)"/>
+ </g>
+ <path id="wild" d="M-13-5Q-5-6 0 0 4-7 11-6Q3-3 0 3Z" fill="#402c1e"/>
+</defs>
+<path fill="url(#paper)" d="M0 0H960V640H0z"/>
+<use xlink:href="#ridge" transform="translate(189 296) scale(1.49 1.13)" opacity=".19"/>
+<use xlink:href="#ridge" transform="translate(82 208) scale(1.63 1.99)" opacity=".34"/>
+<use xlink:href="#ridge" transform="translate(-83 165) scale(2.53 2.55)" opacity=".67"/>
+<use xlink:href="#ridge" transform="translate(735 385) scale(1.5 .72)" opacity=".22"/>
+<use xlink:href="#ridge" transform="translate(802 335) scale(2 1.2)" opacity=".5"/>
+<use xlink:href="#ridge" transform="translate(840 413) scale(1.7 .84)" opacity=".67"/>
+<use xlink:href="#ridge" transform="translate(-55 383) scale(2.3 1.9)" opacity=".89"/>
+<circle cx="266" cy="139" r="80" fill="url(#sun)"/>
+<path d="M186 113q6-42 63-54m88 39q21 27 5 72M193 170q14 36 59 47" stroke="#bd3a18" stroke-width="3" fill="none"/>
+
+<use xlink:href="#pine"/>
+<use xlink:href="#pine" transform="translate(54 414) scale(.31) rotate(-11)"/>
+<use xlink:href="#pine" transform="translate(940 422) scale(-.22 .22)"/>
+<g opacity=".83">
+ <use xlink:href="#wild" x="713" y="161"/><use xlink:href="#wild" x="754" y="130"/><use xlink:href="#wild" transform="translate(789 123) rotate(9) scale(.75)"/><use xlink:href="#wild" transform="translate(820 99) rotate(-14) scale(.67)"/>
+</g>
+<g transform="translate(718 556)" fill="#352618">
+ <path d="M-76-13Q-37 3 71-7L48 3h-99Zm50 10Q-25-37 11-27Q27-23 28-3Z"/>
+ <path d="M-25-3q6-33 28-22Q-10-23-9-3Z" fill="#a46b36"/>
+ <path d="M-4-24l5 20m7-20 5 20m3-17 5 17" stroke="#cf9c52"/>
+ <path d="M-59-14l12-5 8 4-6 2 6 8h-17l6-8Z"/><path d="M-47-8l-49-27" stroke="#392514"/>
+ <path d="M-74 7h93m-40 5h93m-101 7h64m7-34h72m-335 21h111m-45 11h51m-148-28h117" fill="none" stroke="#593f22" stroke-width="1.6" opacity=".55"/>
+</g>
+
+</svg>
