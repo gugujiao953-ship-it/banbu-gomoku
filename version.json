@@ -22,11 +22,11 @@
   "publishedAt": "2026-12-18T00:00:00Z",
   "url": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/tag/v1.2.3",
   "apk": "https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.3/banbu-gomoku-1.2.3-android-release.apk",
-  "sha256": "1726E9F8E0BCFE961986E504C9BC0DCB6DA51E8440CF12E931F0EAA72DE3C483",
+  "sha256": "78C7B5E17D8D8D059CA5933DBA7EB569C79261B40AADA27D884D0D3D7D1903DC",
   "mirrors": {
     "lanzou": "https://wwbwc.lanzouq.com/i3h9i4k3qeng",
     "lanzouCode": "bdh2",
     "accel": "https://gh-proxy.com/https://github.com/gugujiao953-ship-it/banbu-gomoku/releases/download/v1.2.3/banbu-gomoku-1.2.3-android-release.apk"
   },
-  "cacheBuster": "2026-12-18T00:20:00Z"
+  "cacheBuster": "2026-12-18T10:21:04Z"
 }
