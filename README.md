@@ -10,11 +10,15 @@
 
 ![第 8 手白棋落在 H9。Rapfi 列出 I9 等候选点，注释和变化树同时保留实战 F10 与另一手 I9。](./marketing/screenshots/v1.2.3/analysis.webp)
 
-**跟着试一遍**　[下载示例棋谱（SGF）](https://github.com/gugujiao953-ship-it/banbu-gomoku/raw/refs/heads/main/marketing/screenshots/v1.2.3/midgame.sgf)，在首页点「导入」打开。
+**自己试第 9 手**　复制这一行，到「首页 → 导入 → 坐标代码」粘贴，选 15 路，点「生成棋谱」。
 
-1. 退到第 8 手，白棋刚下完 **H9**。在「打谱 → 分析 → 选点」查看候选点。
-2. 对比实战 **F10** 和这次 Rapfi 推荐的 **I9**，各自接着摆几手。
-3. 在第 8 手写下自己的判断。下次打开变化树，选中任一分支就能接着研究。
+```text
+H8 I8 G7 H7 G6 I6 J8 H9
+```
+
+白棋刚走完 **H9**。棋盘下方的规则选「无禁」，打开「分析 → 选点」。比较实战 **F10** 和本次 Rapfi 推荐的 **I9**，回到第 8 手就能另走一条变化。
+
+[带分支和注释的完整棋谱（SGF）](https://github.com/gugujiao953-ship-it/banbu-gomoku/raw/refs/heads/main/marketing/screenshots/v1.2.3/midgame.sgf) 可从「导入 → 棋谱文件」打开。如果浏览器显示文本，长按或右键链接，另存为 `midgame.sgf`。
 
 ## 应用一览
 
